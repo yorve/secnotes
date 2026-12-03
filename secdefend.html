@@ -38,7 +38,7 @@ permalink: /secdefend/
 <label class="choice"><input type="radio" name="decision" value="normal" required> Actividad normal: cerraría la alerta.</label>
 <label class="choice"><input type="radio" name="decision" value="confirmed"> Compromiso confirmado: ya hay pruebas suficientes.</label>
 <label class="choice"><input type="radio" name="decision" value="investigate"> Actividad sospechosa: investigaría antes de confirmarla.</label></fieldset>
-<h3>Tu miniinforme <span class="muted">(opcional)</span></h3><p id="sd-privacy" class="muted">Escribe una frase por campo si quieres guardar tu razonamiento. No incluyas datos personales. El texto queda en esta página y no se envía a Analytics.</p>
+<h3>Tu mini-informe <span class="muted">(opcional)</span></h3><p id="sd-privacy" class="muted">Escribe una frase por campo si quieres guardar tu razonamiento. No incluyas datos personales. El texto queda en esta página y no se envía a Analytics.</p>
 <label for="sd-observed">Qué observé</label><textarea id="sd-observed" rows="2" maxlength="400" aria-describedby="sd-privacy"></textarea>
 <label for="sd-conclusion">Qué concluyo</label><textarea id="sd-conclusion" rows="2" maxlength="400"></textarea>
 <label for="sd-next">Qué verificaría después</label><textarea id="sd-next" rows="2" maxlength="400"></textarea>
@@ -48,7 +48,7 @@ permalink: /secdefend/
 <section id="sd-result" class="panel" aria-labelledby="sd-result-title" hidden><h2 id="sd-result-title" tabindex="-1">Cierre del caso</h2><p id="sd-feedback"></p>
 <p>Para Camila hubo tres intentos fallidos seguidos de uno exitoso desde Origen A. El registro de Bruno corresponde a otra cuenta. La secuencia justifica investigar, pero no identifica a quien se conectó.</p>
 <p><strong>Siguiente paso:</strong> confirma con Camila por un canal confiable y revisa la sesión, el dispositivo o los registros de verificación en dos pasos.</p>
-<div id="sd-report-block" hidden><label for="sd-report">Tu miniinforme para copiar</label><textarea id="sd-report" rows="6" readonly></textarea><button id="sd-copy" type="button">Copiar miniinforme</button><p id="sd-copy-status" role="status"></p></div>
+<div id="sd-report-block" hidden><label for="sd-report">Tu mini-informe para copiar</label><textarea id="sd-report" rows="6" readonly></textarea><button id="sd-copy" type="button">Copiar miniinforme</button><p id="sd-copy-status" role="status"></p></div>
 <p><a href="{{ '/noticias.html' | relative_url }}">Volver a SecNews</a> · <a href="{{ '/' | relative_url }}">Ir a SecNotes</a></p></section></main>
 <script>
 (() => {
