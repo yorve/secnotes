@@ -85,7 +85,7 @@ permalink: /secdefend/
     completed = true; form.hidden = true; result.hidden = false; get('result-title').focus(); track('fin');
   });
   get('copy').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(report.value); copyStatus.textContent = 'Miniinforme copiado.'; }
+    try { await navigator.clipboard.writeText(report.value); copyStatus.textContent = 'Mini-informe copiado.'; }
     catch { report.focus(); report.select(); copyStatus.textContent = 'Texto seleccionado. Cópialo con el teclado o el menú de tu dispositivo.'; }
   });
 })();
