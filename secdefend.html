@@ -1,0 +1,92 @@
+---
+layout: null
+title: 'SecDefend · Caso 01: ¿Fue realmente Camila?'
+description: 'Investiga tu primera alerta de seguridad con un mini laboratorio gratuito, sin cuenta y con datos ficticios.'
+permalink: /secdefend/
+---
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+{% include google-analytics.html %}
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}">
+<style>
+:root{color-scheme:dark light;--bg:#101619;--fg:#eef4f3;--muted:#b6c7c6;--panel:#172124;--line:#567071;--accent:#87f0b8;--btn:#07251a}
+@media(prefers-color-scheme:light){:root{--bg:#f5f8f7;--fg:#152322;--muted:#405755;--panel:#fff;--line:#819b97;--accent:#07593c;--btn:#fff}}
+*,*::before,*::after{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.6 system-ui,sans-serif}.wrap{max-width:49rem;margin-inline:auto;padding-inline:clamp(.85rem,4vw,1.75rem)}nav{display:flex;flex-wrap:wrap;gap:1.25rem;padding-block:1rem;border-bottom:1px solid var(--line)}main{padding-block:2rem 3rem}h1,h2,h3,legend{line-height:1.25}h1{font-size:clamp(2rem,7vw,3.4rem);margin:.35rem 0 .75rem}.tag{color:var(--accent);font-weight:750;letter-spacing:.08em}.lead{font-size:1.12rem;max-width:56ch}.muted,caption{color:var(--muted)}a{color:var(--accent);text-underline-offset:.2em}.panel{margin-top:1.5rem;padding:clamp(.8rem,4vw,1.5rem);border:1px solid var(--line);border-radius:1rem;background:var(--panel)}details,fieldset{border:1px solid var(--line);border-radius:.55rem;padding:.65rem .8rem;margin:.8rem 0;min-width:0}summary{cursor:pointer;font-weight:650}.table-wrap{overflow:auto;margin-block:1rem}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}caption{text-align:left;margin-bottom:.45rem}th,td{text-align:left;padding:.5rem clamp(.3rem,2vw,.65rem);border-bottom:1px solid var(--line)}legend,label{font-weight:700}.choice{display:flex;align-items:baseline;gap:.6rem;padding:.55rem .3rem;font-weight:500;cursor:pointer}input[type=radio]{flex:none;accent-color:var(--accent)}textarea{display:block;width:100%;margin:.3rem 0 .85rem;border:1px solid var(--line);border-radius:.45rem;padding:.6rem;font:inherit;background:var(--bg);color:var(--fg);resize:vertical}button{border:1px solid transparent;border-radius:.6rem;padding:.68rem .95rem;background:var(--accent);color:var(--btn);font:inherit;font-weight:750;cursor:pointer;max-width:100%}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.skip{position:absolute;top:0;left:0;transform:translateY(-110%);background:var(--panel);padding:.6rem;z-index:1}.skip:focus{transform:none}
+</style></head><body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<nav class="wrap" aria-label="Navegación principal"><a href="{{ '/' | relative_url }}">SecNotes</a><a href="{{ '/noticias.html' | relative_url }}">SecNews</a></nav>
+<main class="wrap" id="main"><header>
+<p class="tag">SECDEFEND · CASO 01</p><h1>¿Fue realmente Camila?</h1>
+<p class="lead">Camila no reconoce un inicio de sesión en su correo. Revisa los cinco registros y decide si cerrarías la alerta o seguirías investigando.</p>
+<p class="muted">10–15 minutos · Gratis · Sin registro. Todos los datos son ficticios y el ejercicio es defensivo.</p>
+<button id="sd-start" type="button" hidden>Investigar el caso</button></header>
+<section id="sd-case" class="panel" aria-labelledby="sd-evidence"><h2 id="sd-evidence" tabindex="-1">La evidencia</h2>
+<details><summary>Primera vez leyendo un registro · 1 minuto</summary><p><strong>Hora:</strong> cuándo ocurrió. <strong>Cuenta:</strong> a quién corresponde. <strong>Origen:</strong> desde qué conexión quedó registrado. <strong>Resultado:</strong> si el sistema aceptó o rechazó el intento.</p><p>Ejemplo: «08:30 · Leo · Origen C · Fallido» indica que se rechazó un intento para la cuenta de Leo. El registro no dice quién estaba detrás.</p></details>
+<div class="table-wrap" role="region" aria-label="Registros ficticios" tabindex="0"><table><caption>Cinco registros de inicio de sesión, sin ordenar</caption>
+<thead><tr><th scope="col">Hora</th><th scope="col">Cuenta</th><th scope="col">Origen</th><th scope="col">Resultado</th></tr></thead><tbody>
+<tr><td>09:17</td><td>Camila</td><td>Origen A</td><td>Exitoso</td></tr>
+<tr><td>09:15</td><td>Bruno</td><td>Origen B</td><td>Exitoso</td></tr>
+<tr><td>09:13</td><td>Camila</td><td>Origen A</td><td>Fallido</td></tr>
+<tr><td>09:16</td><td>Camila</td><td>Origen A</td><td>Fallido</td></tr>
+<tr><td>09:14</td><td>Camila</td><td>Origen A</td><td>Fallido</td></tr>
+</tbody></table></div>
+<details><summary>Pista 1: qué registros mirar</summary><p>Separa los registros por cuenta y ordena los de Camila de más antiguo a más reciente.</p></details>
+<details><summary>Pista 2: qué se puede concluir</summary><p>Distingue lo que quedó registrado de lo que tendrías que comprobar por otra vía.</p></details>
+<form id="sd-form" hidden><fieldset><legend>¿Qué harías con esta alerta?</legend>
+<label class="choice"><input type="radio" name="decision" value="normal" required> Actividad normal: cerraría la alerta.</label>
+<label class="choice"><input type="radio" name="decision" value="confirmed"> Compromiso confirmado: ya hay pruebas suficientes.</label>
+<label class="choice"><input type="radio" name="decision" value="investigate"> Actividad sospechosa: investigaría antes de confirmarla.</label></fieldset>
+<h3>Tu miniinforme <span class="muted">(opcional)</span></h3><p id="sd-privacy" class="muted">Escribe una frase por campo si quieres guardar tu razonamiento. No incluyas datos personales. El texto queda en esta página y no se envía a Analytics.</p>
+<label for="sd-observed">Qué observé</label><textarea id="sd-observed" rows="2" maxlength="400" aria-describedby="sd-privacy"></textarea>
+<label for="sd-conclusion">Qué concluyo</label><textarea id="sd-conclusion" rows="2" maxlength="400"></textarea>
+<label for="sd-next">Qué verificaría después</label><textarea id="sd-next" rows="2" maxlength="400"></textarea>
+<button type="submit">Cerrar el caso y ver la explicación</button></form>
+<noscript><p>Decide si cerrarías la alerta, confirmarías el compromiso o seguirías investigando. Anota qué observaste, qué concluyes y qué verificarías.</p><details><summary>Ver explicación después de decidir</summary><p>Se justifica investigar: tres intentos fallidos para Camila preceden a uno exitoso desde el mismo origen. No sabemos quién se conectó. Confirma con Camila por un canal confiable y revisa la sesión o la verificación en dos pasos.</p></details></noscript>
+</section>
+<section id="sd-result" class="panel" aria-labelledby="sd-result-title" hidden><h2 id="sd-result-title" tabindex="-1">Cierre del caso</h2><p id="sd-feedback"></p>
+<p>Para Camila hubo tres intentos fallidos seguidos de uno exitoso desde Origen A. El registro de Bruno corresponde a otra cuenta. La secuencia justifica investigar, pero no identifica a quien se conectó.</p>
+<p><strong>Siguiente paso:</strong> confirma con Camila por un canal confiable y revisa la sesión, el dispositivo o los registros de verificación en dos pasos.</p>
+<div id="sd-report-block" hidden><label for="sd-report">Tu miniinforme para copiar</label><textarea id="sd-report" rows="6" readonly></textarea><button id="sd-copy" type="button">Copiar miniinforme</button><p id="sd-copy-status" role="status"></p></div>
+<p><a href="{{ '/noticias.html' | relative_url }}">Volver a SecNews</a> · <a href="{{ '/' | relative_url }}">Ir a SecNotes</a></p></section></main>
+<script>
+(() => {
+  'use strict';
+  const get = id => document.getElementById('sd-' + id);
+  const start = get('start'), exercise = get('case'), form = get('form'), result = get('result');
+  const report = get('report'), feedback = get('feedback'), reportBlock = get('report-block'), copyStatus = get('copy-status');
+  const requested = new URLSearchParams(location.search).get('desde');
+  const source = ['secnotes', 'secnews'].includes(requested) ? requested : 'otro';
+  const track = stage => { if (typeof window.gtag === 'function') window.gtag('event', 'sd_c01_' + stage + '_' + source); };
+  const explanations = new Map([
+    ['normal', 'No cerraría la alerta todavía. Hay indicios que merecen una revisión.'],
+    ['confirmed', 'Todavía no hay pruebas suficientes para dar el compromiso por confirmado.'],
+    ['investigate', 'Buena decisión: investigaría antes de dar el compromiso por confirmado.']
+  ]);
+  let started = false, completed = false;
+  exercise.hidden = true; start.hidden = false; form.hidden = false; track('vista');
+  start.addEventListener('click', () => {
+    if (started) return;
+    started = true; exercise.hidden = false; start.hidden = true; get('evidence').focus(); track('inicio');
+  });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!started || completed) return;
+    const decision = form.querySelector('input[name="decision"]:checked')?.value;
+    if (!explanations.has(decision)) return;
+    const values = ['observed','conclusion','next'].map(id => get(id).value.trim());
+    feedback.textContent = explanations.get(decision);
+    if (values.some(Boolean)) {
+      const labels = ['Qué observé','Qué concluyo','Qué verificaría después'];
+      report.value = ['SecDefend · Caso 01', ...labels.map((label,i) => label + ': ' + (values[i] || '(sin completar)'))].join(String.fromCharCode(10));
+      reportBlock.hidden = false;
+    }
+    completed = true; form.hidden = true; result.hidden = false; get('result-title').focus(); track('fin');
+  });
+  get('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(report.value); copyStatus.textContent = 'Miniinforme copiado.'; }
+    catch { report.focus(); report.select(); copyStatus.textContent = 'Texto seleccionado. Cópialo con el teclado o el menú de tu dispositivo.'; }
+  });
+})();
+</script></body></html>
