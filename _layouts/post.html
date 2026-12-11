@@ -22,6 +22,9 @@ layout: null
             --table-header: #1f242c;
             --table-zebra: #0d1117;
             --table-bg: #161b22;
+            --code-bg: #0d1117;
+            --code-text: #c9d1d9;
+            --inline-code: #ff7b72;
         }
 
         /* --- Variables para el Modo Claro --- */
@@ -35,6 +38,9 @@ layout: null
             --table-header: #e1e4e8;
             --table-zebra: #f6f8fa;
             --table-bg: #ffffff;
+            --code-bg: #f6f8fa;
+            --code-text: #1f2328;
+            --inline-code: #b42318;
         }
 
         body { 
@@ -223,9 +229,9 @@ layout: null
         }
 
         /* Estilo para código/terminal */
-        code { background: var(--table-bg); padding: 2px 6px; border-radius: 4px; font-family: monospace; color: #ff7b72; }
-        pre { background: #0d1117 !important; border: 1px solid var(--border); padding: 15px; border-radius: 8px; position: relative; overflow-x: auto; line-height: 1.5; }
-        .markdown-content pre code { display: block; background: transparent; padding: 0; border-radius: 0; color: var(--text); font-family: monospace; }
+        code { background: var(--table-bg); padding: 2px 6px; border-radius: 4px; font-family: monospace; color: var(--inline-code); }
+        pre { background: var(--code-bg) !important; border: 1px solid var(--border); padding: 15px; border-radius: 8px; position: relative; overflow-x: auto; line-height: 1.5; }
+        .markdown-content pre code { display: block; background: transparent; padding: 0; border-radius: 0; color: var(--code-text); font-family: monospace; }
 
         /* Responsivo */
         @media (max-width: 1100px) {
@@ -240,7 +246,7 @@ layout: null
             color: #8b949e;
             font-size: 0.7rem;
             margin-bottom: 10px;
-            border-bottom: 1px solid #222;
+            border-bottom: 1px solid var(--border);
         }
 
         /* --- Estilos Personalizados para las Tablas de Hardening --- */
