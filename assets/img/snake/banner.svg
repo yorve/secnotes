@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">Snake — TheHackerLabs | SecNotes</title>
+<desc id="desc">Portada del writeup Snake con una serpiente pixelada, fondo oscuro y texto verde de alto contraste.</desc>
+<defs>
+  <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#07110b"/><stop offset="1" stop-color="#0b1c13"/></linearGradient>
+  <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#244a31" stroke-opacity=".38"/></pattern>
+  <linearGradient id="snake" x2="1" y2="1"><stop stop-color="#a7ffbf"/><stop offset=".55" stop-color="#40d879"/><stop offset="1" stop-color="#137a42"/></linearGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/><rect width="1200" height="630" fill="url(#grid)"/>
+<path d="M32 112V32h80M1088 32h80v80M32 518v80h80M1088 598h80v-80" fill="none" stroke="#4ee188" stroke-width="3"/>
+<path d="M46 105h1108M46 516h1108" stroke="#2c6640" stroke-width="2"/>
+<text x="64" y="82" fill="#ddffe4" font-family="DejaVu Sans Mono,monospace" font-size="26" font-weight="700" letter-spacing="7">SECNOTES</text>
+<text x="1134" y="81" text-anchor="end" fill="#79c794" font-family="DejaVu Sans Mono,monospace" font-size="22" letter-spacing="2">WRITEUP // LINUX</text>
+<text x="68" y="190" fill="#79c794" font-family="DejaVu Sans Mono,monospace" font-size="23" letter-spacing="4">THE HACKER LABS</text>
+<text x="58" y="352" fill="#f0fff3" font-family="DejaVu Sans Mono,monospace" font-size="150" font-weight="800" letter-spacing="-7">SNAKE</text>
+<rect x="68" y="395" width="526" height="2" fill="#43c877"/>
+<text x="68" y="449" fill="#b1dfbd" font-family="DejaVu Sans Mono,monospace" font-size="29">SUID  /  DOCKER  /  SSH</text>
+<text x="68" y="566" fill="#a8c8b0" font-family="DejaVu Sans Mono,monospace" font-size="23">yorve.github.io/secnotes</text>
+<g opacity=".28" filter="url(#glow)"><path d="M690 460h280v-80H820v-80h270V190H950" fill="none" stroke="#2de477" stroke-width="90" stroke-linejoin="round"/></g>
+<path d="M690 460h280v-80H820v-80h270V190H950" fill="none" stroke="#0a4929" stroke-width="88" stroke-linejoin="round"/>
+<path d="M690 460h280v-80H820v-80h270V190H950" fill="none" stroke="url(#snake)" stroke-width="62" stroke-linejoin="round"/>
+<rect x="906" y="147" width="88" height="88" rx="17" fill="#78f3a0"/><rect x="921" y="176" width="11" height="11" fill="#092517"/><rect x="960" y="176" width="11" height="11" fill="#092517"/>
+<rect x="1041" y="390" width="33" height="33" rx="5" fill="#ff6875"/><path d="M1058 391c0-14 7-18 16-19" fill="none" stroke="#86e59a" stroke-width="5"/>
+</svg>
