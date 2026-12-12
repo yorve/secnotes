@@ -24,10 +24,8 @@
 
 <nav class="main-nav" aria-label="Navegación principal">
   <div class="nav-links">
-    <a href="{{ site.baseurl }}/" class="nav-item"{% if page.url == "/" or page.url == "/index.html" %} aria-current="page"{% endif %}>Inicio</a>
-    <a href="{{ '/articulos/' | relative_url }}" class="nav-item"{% if page.url == "/articulos/" %} aria-current="page"{% endif %}>Artículos</a>
-    <a href="{{ '/noticias.html' | relative_url }}" class="nav-item"{% if page.url == "/noticias.html" %} aria-current="page"{% endif %}>SecNews</a>
-    <a href="{{ '/empieza-aqui/' | relative_url }}" class="nav-item"{% if page.url == "/empieza-aqui/" %} aria-current="page"{% endif %}>Empieza aquí</a>
+{% include sections.html %}
+<details class="sn-more"><summary>Recursos</summary><div>    <a href="{{ '/empieza-aqui/' | relative_url }}" class="nav-item"{% if page.url == "/empieza-aqui/" %} aria-current="page"{% endif %}>Empieza aquí</a>
     <a href="{{ site.baseurl }}/metasploitable2" class="nav-item project-highlight">
       <span class="blink-prompt">></span> Metasploitable 2
     </a>
@@ -36,7 +34,7 @@
     <a href="{{ site.baseurl }}/tags" class="nav-item">Etiquetas</a>
     <a href="{{ site.baseurl }}/about" class="nav-item">Sobre SecNotes</a>
     <a href="https://github.com/yorve/Auto_Recon" target="_blank" rel="noopener noreferrer" class="nav-item">Auto-Recon</a>
-    <button id="theme-toggle" class="theme-btn-nav" aria-label="Cambiar modo de color">
+</div></details>    <button id="theme-toggle" class="theme-btn-nav" aria-label="Cambiar modo de color">
       <i class="fas fa-sun" id="theme-icon" aria-hidden="true"></i> Tema
     </button>
   </div>

@@ -1,0 +1,74 @@
+---
+layout: null
+title: SecTools · Herramientas en el laboratorio
+description: Guías breves de herramientas de ciberseguridad con ejemplos y prácticas de SecNotes.
+permalink: /sectools/
+---
+<!doctype html>
+<html class="sn-editorial" lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+{% include google-analytics.html %}
+<link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/sections.css' | relative_url }}">
+<style>
+*{box-sizing:border-box}
+#finder{display:flex;gap:10px;flex-wrap:wrap}
+#finder input,#finder select,summary{font:inherit;color:inherit;background:var(--card);padding:12px;border:1px solid var(--border);border-radius:10px}
+#finder input{min-width:0;flex:1 1 240px}
+summary{cursor:pointer;font-weight:bold}
+details.guide{margin:20px auto;scroll-margin-top:20px}
+.guide[open]{border-bottom:1px solid var(--border);padding-bottom:24px}
+.guide p,.guide ol{max-width:68ch}
+pre{white-space:pre-wrap;background:#0d2019;color:#d8fce5;padding:16px;border-radius:10px}
+</style></head><body><div class="container">
+{% include nav.html %}
+<main id="main">
+<header class="hero"><span class="eyebrow">SecTools · Viernes</span>
+<h1>Herramientas en el laboratorio</h1>
+<p>Guías breves para pasar de una pregunta a una comprobación concreta.</p>
+<a class="button primary" href="#curl">Probar curl</a></header>
+<h2>Explorar herramientas</h2>
+<div id="finder" hidden><input type="search" aria-label="Buscar herramienta" placeholder="Buscar herramienta…">
+<select aria-label="Filtrar por tema"><option value="">Todos los temas</option><option>Web</option><option>IA</option><option>Credenciales</option></select></div>
+<p id="empty" role="status" hidden>Sin resultados. Prueba otro nombre o tema.</p>
+<details class="guide" id="curl" data-topic="Web" open><summary>curl · Comprobar una respuesta HTTP</summary>
+<p>Cuando un enlace lleva a otra página, curl permite revisar cada respuesta sin descargar el contenido. Necesitas curl y conexión a Internet.</p>
+<ol><li>Consulta las cabeceras del sitio de ejemplo.<pre>curl -I https://example.com/</pre></li>
+<li>Lee la primera línea. Un 200 indica éxito. Un 301 o 302 señala una redirección. Busca el destino en Location.</li>
+<li>Sigue las redirecciones y compara los códigos.<pre>curl -IL https://example.com/</pre>Si solo aparece un 200, la petición no pasó por otra dirección. Algunos servidores responden de forma distinta a HEAD y GET.</li></ol>
+<a href="https://curl.se/docs/manpage.html">Consultar el manual de curl</a></details>
+<details class="guide" id="ia" data-topic="IA"><summary>Ollama · Revisar registros con IA local</summary>
+<p>Abre un modelo local en Ollama y pega estos datos ficticios.</p>
+<pre>GET / 200
+GET /guia.pdf 404
+Resume ambas respuestas. ¿Qué falta para saber por qué falló la segunda?</pre>
+<p>Comprueba que distinga la ruta que funcionó de la que devolvió 404. Estos datos no demuestran que alguien eliminara el PDF.</p>
+<a href="{{ '/secdefend/' | relative_url }}">Practicar el análisis de evidencias en SecDefend</a></details>
+<details class="guide" id="john" data-topic="Credenciales"><summary>John the Ripper · Interpretar una auditoría</summary>
+<p>John the Ripper permite evaluar la resistencia de contraseñas en una auditoría autorizada. En Snake, la evidencia era un documento cifrado.</p>
+<p>Si se recupera una contraseña, documenta las condiciones de la prueba y el resultado sin revelar el secreto. Una prueba sin resultados tampoco demuestra que la contraseña sea robusta.</p>
+{% for post in site.posts %}{% if post.path contains 'TheHackerLabs-SNAKE' %}<a href="{{ post.url | relative_url }}#herramientas-snake">Volver al laboratorio Snake</a>{% endif %}{% endfor %}
+</details></main></div>
+<script src="{{ '/assets/js/theme.js' | relative_url }}" defer></script>
+<script>
+const finder=document.querySelector('#finder'),search=finder.querySelector('input'),topic=finder.querySelector('select');
+const guides=Array.from(document.querySelectorAll('.guide'));
+finder.hidden=false;
+function filter(){
+  for(const guide of guides) guide.hidden=!!(topic.value && guide.dataset.topic!==topic.value)||!guide.querySelector('summary').textContent.toLowerCase().includes(search.value.trim().toLowerCase());
+  document.querySelector('#empty').hidden=guides.some(g=>!g.hidden);
+}
+function reveal(){
+  const g=guides.find(g=>'#'+g.id===location.hash);
+  if(!g)return;
+  search.value=topic.value='';
+  filter();
+  g.open=true;
+  g.scrollIntoView();
+}
+finder.addEventListener('input',filter);
+window.addEventListener('hashchange',reveal);
+document.querySelector('a[href="#curl"]').onclick=()=>{if(location.hash==='#curl')reveal()};
+reveal();
+</script></body></html>

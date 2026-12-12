@@ -4,7 +4,7 @@ title: SecNews
 description: "SecNews: incidentes, vulnerabilidades, defensa y regulación de IA y ciberseguridad explicados en español."
 ---
 <!DOCTYPE html>
-<html lang="es">
+<html class="sn-editorial" lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -156,13 +156,14 @@ description: "SecNews: incidentes, vulnerabilidades, defensa y regulación de IA
       .item { padding: 16px; }
     }
   </style>
+<link rel="stylesheet" href="{{ '/assets/css/sections.css' | relative_url }}">
 </head>
 <body>
 <a class="skip-link" href="#main">Saltar al contenido</a>
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="{{ '/' | relative_url }}">Sec<span>Notes</span></a>
+
     {% include nav.html %}
   </div>
 </header>
@@ -173,10 +174,11 @@ description: "SecNews: incidentes, vulnerabilidades, defensa y regulación de IA
 
 <main class="wrap" id="main">
   <section class="hero-news">
-    <span class="eyebrow">SecNotes / Boletín de actualidad</span>
+    <span class="eyebrow">Martes y jueves · Actualidad en ciberseguridad</span>
     <h1>SecNews</h1>
     <p class="lead">Incidentes reales, vulnerabilidades críticas, defensa y regulación en IA y ciberseguridad, resumidos en español con acciones prácticas y enlace directo a la fuente original.</p>
 
+    <a href="{{ '/sectools/' | relative_url }}#ia">Practicar con IA y registros de ejemplo</a>
     <div class="news-summary-bar">
       <span class="news-pill"><strong>{{ total_stories }}</strong> noticias publicadas</span>
       <span class="news-pill"><strong>{{ valid_editions.size }}</strong> boletines</span>

@@ -551,6 +551,8 @@ root@SNAKE:~#
 - **Principio de menor privilegio:** un binario SUID sin sanear su entrada (`snakectl`) convirtió una tarea simple de backup en una vía directa a root. Un panel interno sin validar la contraseña actual (GCC) permitió escalar privilegios con solo tener cualquier cuenta válida.
 
 ## Herramientas Usadas
+{: #herramientas-snake}
+
 - `nmap`
 - `whatweb`
 - `nikto`
@@ -558,6 +560,6 @@ root@SNAKE:~#
 - Consola del navegador (DevTools)
 - Python (fuerza bruta de XOR)
 - `ssh` / `scp`
-- `john` (John the Ripper) + `pdf2john`
+- `john` (John the Ripper) + `pdf2john` · [Interpretar el resultado en SecTools]({{ '/sectools/' | relative_url }}#john)
 - `qpdf` / `pdftotext`
-- `curl`
+- [`curl` · Comprobar respuestas HTTP]({{ '/sectools/' | relative_url }}#curl)

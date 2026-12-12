@@ -24,9 +24,10 @@ permalink: /secdefend/
 .log-tools-status{margin:0}
 #sd-log-table tr[hidden]{display:none!important}
 </style>
+<link rel="stylesheet" href="{{ '/assets/css/sections.css' | relative_url }}">
 </head><body>
 <a class="skip" href="#main">Saltar al contenido</a>
-<nav class="wrap" aria-label="Navegación principal"><a href="{{ '/' | relative_url }}">SecNotes</a><a href="{{ '/noticias.html' | relative_url }}">SecNews</a></nav>
+<nav class="wrap sn-menu" aria-label="Navegación principal">{% include sections.html %}</nav>
 <main class="wrap" id="main"><header>
 <p class="tag">SECDEFEND · CASO 01</p><h1>¿Fue realmente Camila?</h1>
 <p class="lead">Camila no reconoce un inicio de sesión en su correo. Revisa los cinco registros y decide si cerrarías la alerta o seguirías investigando.</p>
