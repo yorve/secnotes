@@ -1,7 +1,7 @@
 ---
 layout: null
 title: SecTools · Guía práctica de curl
-description: Seis ejemplos de curl para consultar páginas, leer cabeceras, seguir redirecciones, descargar JSON y medir tiempos.
+description: Aprende a leer una página, consultar su estado, seguir una redirección y guardar el HTML con curl.
 permalink: /sectools/
 ---
 <!doctype html>
@@ -28,39 +28,27 @@ section{scroll-margin-top:1rem}
 {% include nav.html %}
 <main id="main">
 <header class="hero"><span class="eyebrow">SecTools · Herramientas en el laboratorio</span>
-<h1>curl en seis comandos</h1>
-<p>¿Una página tarda en abrir, un enlace cambió de destino o una descarga terminó en un archivo HTML? Usa la terminal para ver qué respondió el servidor.</p>
+<h1>Primeros pasos con curl</h1>
+<p>Con curl puedes pedir una página desde la terminal. Prueba primero el comando solo y luego añade una opción a la vez.</p>
 <a class="button primary" href="#curl">Empezar la práctica</a></header>
 <article id="curl">
-<h2>Cómo usar curl</h2>
-<p>Escribe <code>curl [opciones] URL</code>. Sin opciones, curl hace una petición GET y muestra el contenido de la respuesta. Prueba estos ejemplos en Bash, uno por vez. Comprueba la instalación con <code>curl --version</code>.</p>
-<nav aria-label="Saltar a un ejemplo"><a href="#get">Consultar</a><a href="#headers">Cabeceras</a><a href="#redirect">Redirecciones</a><a href="#status">Estado</a><a href="#download">Descarga</a><a href="#time">Tiempos</a></nav>
-<section id="get"><h2>1. Ver el contenido de una página</h2>
-<p>Cuando quieras saber qué recibe un programa antes de que el navegador ejecute JavaScript, empieza con una petición sencilla.</p>
-<pre><code>curl https://example.com/</code></pre>
-<p><strong>Qué mirar.</strong> Busca <code>&lt;title&gt;Example Domain&lt;/title&gt;</code> en el HTML. Si esperabas datos y aparece una página de inicio de sesión, revisa el destino antes de guardar la respuesta.</p></section>
-<section id="headers"><h2>2. Identificar el tipo de archivo</h2>
-<p>Usa <code>-I</code> (i mayúscula) para pedir solo las cabeceras mediante HEAD. Aquí consultamos el índice de búsqueda de SecNotes.</p>
-<pre><code>curl -I https://yorve.github.io/secnotes/search.json</code></pre>
-<p><strong>Qué mirar.</strong> Revisa el código HTTP y busca <code>content-type</code>. Para este archivo esperas JSON. Si aparece <code>text/html</code>, podrías haber recibido una página de error. Si HEAD devuelve <code>405</code>, comprueba con GET en el paso 4.</p></section>
-<section id="redirect"><h2>3. Seguir un enlace que cambió de destino</h2>
-<p>Prueba la dirección de SecNotes sin la barra final. <code>-L</code> sigue las redirecciones y <code>-I</code> permite ver las cabeceras de cada salto.</p>
+<section id="get"><h2>1. Ver una página en la terminal</h2>
+<p>Abre la terminal, copia esta línea y pulsa Enter.</p>
+<pre><code>curl https://example.com</code></pre>
+<p><strong>Qué mirar.</strong> Busca <code>Example Domain</code> entre las etiquetas <code>&lt;title&gt;</code> y <code>&lt;/title&gt;</code>. Es el título de la página. Ves el HTML porque curl muestra el texto que envía el servidor.</p></section>
+<section id="headers"><h2>2. Comprobar si la página responde</h2>
+<p>Si solo quieres saber si la página está disponible, agrega <code>-I</code> (i mayúscula). Así pides solo las cabeceras, que resumen la respuesta.</p>
+<pre><code>curl -I https://example.com</code></pre>
+<p><strong>Qué mirar.</strong> Busca una línea como <code>HTTP/2 200</code>. El <code>200</code> indica que la solicitud salió bien. Si ves <code>404</code>, revisa la dirección.</p></section>
+<section id="redirect"><h2>3. Seguir una redirección</h2>
+<p>Algunos enlaces te llevan a otra dirección. Prueba el de SecNotes sin la barra final. Mantén la <code>-I</code> y añade una <code>L</code> mayúscula para que curl siga el cambio.</p>
 <pre><code>curl -IL https://yorve.github.io/secnotes</code></pre>
-<p><strong>Qué mirar.</strong> Busca un estado <code>301</code> o <code>302</code> y la cabecera <code>Location</code>. Compara el destino con la URL original. Aquí el cambio esperado es la barra final en <code>/secnotes/</code>. El último bloque debe indicar <code>200</code>.</p></section>
-<section id="status"><h2>4. Comprobar el estado sin llenar la terminal</h2>
-<p>Para verificar un enlace con GET, descarta el cuerpo con <code>-o /dev/null</code>. La opción <code>-sS</code> oculta el progreso y conserva los mensajes de error. Con <code>-w</code> eliges qué imprimir.</p>
-<pre><code>curl -sSL -o /dev/null -w '%{http_code} %{url_effective}\n' https://yorve.github.io/secnotes</code></pre>
-<p><strong>Salida de ejemplo</strong></p><pre>200 https://yorve.github.io/secnotes/</pre>
-<p>Un <code>404</code> indica que no se encontró el recurso. Con <code>403</code> el servidor rechazó el acceso. Si ves <code>000</code>, lee el error de curl. No se obtuvo un código HTTP válido.</p></section>
-<section id="download"><h2>5. Descargar un archivo JSON</h2>
-<p>Ejecuta el comando en una carpeta de práctica. <code>-o</code> asigna el nombre local y <code>-f</code> hace que curl marque como fallo respuestas como 404 o 500.</p>
-<pre><code>curl -fSL -o indice-secnotes.json https://yorve.github.io/secnotes/search.json</code></pre>
-<p><strong>Qué mirar.</strong> El contenido queda en el archivo. Ábrelo y busca campos como <code>title</code> y <code>url</code>. Si ya existe un archivo con ese nombre, elige otro para evitar sobrescribirlo.</p></section>
-<section id="time"><h2>6. Medir cuánto tarda la respuesta</h2>
-<p>Cuando una página se sienta lenta, compara el tiempo hasta recibir el primer byte con el tiempo total. <code>--max-time 15</code> limita la prueba a 15 segundos.</p>
-<pre><code>curl -sS --max-time 15 -o /dev/null -w 'Primer byte: %{time_starttransfer} s\nTotal: %{time_total} s\n' https://yorve.github.io/secnotes/</code></pre>
-<p><strong>Cómo interpretarlo.</strong> Si el primer byte llega a los 0,30 segundos y el total es 0,35, la descarga posterior duró unos 0,05 segundos. La espera inicial incluye red y procesamiento. Repite la medición antes de atribuir la demora al servidor. Esta prueba mide el HTML, sin imágenes ni scripts adicionales.</p></section>
-<section><h2>Para tus próximas pruebas</h2><p>Usa comillas alrededor de las direcciones que contengan <code>&amp;</code>. Si falla la validación TLS, revisa la fecha del equipo y el certificado. Al compartir resultados, oculta cookies y cabeceras de autorización.</p>
+<p><strong>Qué mirar.</strong> Busca <code>Location</code>. La nueva dirección termina en <code>/secnotes/</code>. En el siguiente bloque de cabeceras deberías ver <code>200</code>.</p></section>
+<section id="download"><h2>4. Guardar una página en tu equipo</h2>
+<p>Para leer el HTML después, usa <code>-o</code> (o minúscula) seguida del nombre del archivo. Elige otro nombre si ya tienes un archivo llamado <code>ejemplo.html</code>.</p>
+<pre><code>curl -o ejemplo.html https://example.com</code></pre>
+<p><strong>Qué mirar.</strong> Esta vez verás el progreso de la descarga. Abre <code>ejemplo.html</code> en la carpeta donde ejecutaste el comando y busca el mismo título del primer paso.</p></section>
+<section><h2>Para recordar</h2><p>Con <code>-I</code> consultas las cabeceras, con <code>-L</code> sigues el enlace y con <code>-o</code> guardas el contenido.</p>
 <a href="https://curl.se/docs/manpage.html">Consultar el manual oficial de curl</a>
 {% for post in site.posts %}{% if post.path contains 'TheHackerLabs-SNAKE' %}<p><a href="{{ post.url | relative_url }}#herramientas-snake">Ver las herramientas del laboratorio Snake</a></p>{% endif %}{% endfor %}
 <a href="#curl">Volver al inicio de la guía</a></section>
