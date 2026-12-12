@@ -560,6 +560,6 @@ root@SNAKE:~#
 - Consola del navegador (DevTools)
 - Python (fuerza bruta de XOR)
 - `ssh` / `scp`
-- `john` (John the Ripper) + `pdf2john` · [Interpretar el resultado en SecTools]({{ '/sectools/' | relative_url }}#john)
+- `john` (John the Ripper) + `pdf2john`
 - `qpdf` / `pdftotext`
 - [`curl` · Comprobar respuestas HTTP]({{ '/sectools/' | relative_url }}#curl)

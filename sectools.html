@@ -1,7 +1,7 @@
 ---
 layout: null
-title: SecTools · Herramientas en el laboratorio
-description: Guías breves de herramientas de ciberseguridad con ejemplos y prácticas de SecNotes.
+title: SecTools · Guía práctica de curl
+description: Seis ejemplos de curl para consultar páginas, leer cabeceras, seguir redirecciones, descargar JSON y medir tiempos.
 permalink: /sectools/
 ---
 <!doctype html>
@@ -13,62 +13,57 @@ permalink: /sectools/
 <link rel="stylesheet" href="{{ '/assets/css/sections.css' | relative_url }}">
 <style>
 *{box-sizing:border-box}
-#finder{display:flex;gap:10px;flex-wrap:wrap}
-#finder input,#finder select,summary{font:inherit;color:inherit;background:var(--card);padding:12px;border:1px solid var(--border);border-radius:10px}
-#finder input{min-width:0;flex:1 1 240px}
-summary{cursor:pointer;font-weight:bold}
-details.guide{margin:20px auto;scroll-margin-top:20px}
-.guide[open]{border-bottom:1px solid var(--border);padding-bottom:24px}
-.guide p,.guide ol{max-width:68ch}
-pre{white-space:pre-wrap;background:#0d2019;color:#d8fce5;padding:16px;border-radius:10px}
+article{max-width:760px;margin:2rem auto 5rem;line-height:1.7}
+section{border-top:1px solid var(--border);padding:1.4rem 0}
+h2{font-size:clamp(1.35rem,4vw,1.7rem);line-height:1.25;margin:0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0d2019;color:#d8fce5;padding:1rem;border-radius:10px;font-size:1rem}
+code{overflow-wrap:anywhere}
+article a{font-weight:600}
+article strong{color:var(--title)}
+article nav{display:flex;gap:8px 18px;flex-wrap:wrap;margin:1.5rem 0}
+article nav a{padding:4px 0}
+section:target h2{color:var(--accent)}
+section{scroll-margin-top:1rem}
 </style></head><body><div class="container">
 {% include nav.html %}
 <main id="main">
-<header class="hero"><span class="eyebrow">SecTools · Viernes</span>
-<h1>Herramientas en el laboratorio</h1>
-<p>Guías breves para pasar de una pregunta a una comprobación concreta.</p>
-<a class="button primary" href="#curl">Probar curl</a></header>
-<h2>Explorar herramientas</h2>
-<div id="finder" hidden><input type="search" aria-label="Buscar herramienta" placeholder="Buscar herramienta…">
-<select aria-label="Filtrar por tema"><option value="">Todos los temas</option><option>Web</option><option>IA</option><option>Credenciales</option></select></div>
-<p id="empty" role="status" hidden>Sin resultados. Prueba otro nombre o tema.</p>
-<details class="guide" id="curl" data-topic="Web" open><summary>curl · Comprobar una respuesta HTTP</summary>
-<p>Cuando un enlace lleva a otra página, curl permite revisar cada respuesta sin descargar el contenido. Necesitas curl y conexión a Internet.</p>
-<ol><li>Consulta las cabeceras del sitio de ejemplo.<pre>curl -I https://example.com/</pre></li>
-<li>Lee la primera línea. Un 200 indica éxito. Un 301 o 302 señala una redirección. Busca el destino en Location.</li>
-<li>Sigue las redirecciones y compara los códigos.<pre>curl -IL https://example.com/</pre>Si solo aparece un 200, la petición no pasó por otra dirección. Algunos servidores responden de forma distinta a HEAD y GET.</li></ol>
-<a href="https://curl.se/docs/manpage.html">Consultar el manual de curl</a></details>
-<details class="guide" id="ia" data-topic="IA"><summary>Ollama · Revisar registros con IA local</summary>
-<p>Abre un modelo local en Ollama y pega estos datos ficticios.</p>
-<pre>GET / 200
-GET /guia.pdf 404
-Resume ambas respuestas. ¿Qué falta para saber por qué falló la segunda?</pre>
-<p>Comprueba que distinga la ruta que funcionó de la que devolvió 404. Estos datos no demuestran que alguien eliminara el PDF.</p>
-<a href="{{ '/secdefend/' | relative_url }}">Practicar el análisis de evidencias en SecDefend</a></details>
-<details class="guide" id="john" data-topic="Credenciales"><summary>John the Ripper · Interpretar una auditoría</summary>
-<p>John the Ripper permite evaluar la resistencia de contraseñas en una auditoría autorizada. En Snake, la evidencia era un documento cifrado.</p>
-<p>Si se recupera una contraseña, documenta las condiciones de la prueba y el resultado sin revelar el secreto. Una prueba sin resultados tampoco demuestra que la contraseña sea robusta.</p>
-{% for post in site.posts %}{% if post.path contains 'TheHackerLabs-SNAKE' %}<a href="{{ post.url | relative_url }}#herramientas-snake">Volver al laboratorio Snake</a>{% endif %}{% endfor %}
-</details></main></div>
+<header class="hero"><span class="eyebrow">SecTools · Herramientas en el laboratorio</span>
+<h1>curl en seis comandos</h1>
+<p>¿Una página tarda en abrir, un enlace cambió de destino o una descarga terminó en un archivo HTML? Usa la terminal para ver qué respondió el servidor.</p>
+<a class="button primary" href="#curl">Empezar la práctica</a></header>
+<article id="curl">
+<h2>Cómo usar curl</h2>
+<p>Escribe <code>curl [opciones] URL</code>. Sin opciones, curl hace una petición GET y muestra el contenido de la respuesta. Prueba estos ejemplos en Bash, uno por vez. Comprueba la instalación con <code>curl --version</code>.</p>
+<nav aria-label="Saltar a un ejemplo"><a href="#get">Consultar</a><a href="#headers">Cabeceras</a><a href="#redirect">Redirecciones</a><a href="#status">Estado</a><a href="#download">Descarga</a><a href="#time">Tiempos</a></nav>
+<section id="get"><h2>1. Ver el contenido de una página</h2>
+<p>Cuando quieras saber qué recibe un programa antes de que el navegador ejecute JavaScript, empieza con una petición sencilla.</p>
+<pre><code>curl https://example.com/</code></pre>
+<p><strong>Qué mirar.</strong> Busca <code>&lt;title&gt;Example Domain&lt;/title&gt;</code> en el HTML. Si esperabas datos y aparece una página de inicio de sesión, revisa el destino antes de guardar la respuesta.</p></section>
+<section id="headers"><h2>2. Identificar el tipo de archivo</h2>
+<p>Usa <code>-I</code> (i mayúscula) para pedir solo las cabeceras mediante HEAD. Aquí consultamos el índice de búsqueda de SecNotes.</p>
+<pre><code>curl -I https://yorve.github.io/secnotes/search.json</code></pre>
+<p><strong>Qué mirar.</strong> Revisa el código HTTP y busca <code>content-type</code>. Para este archivo esperas JSON. Si aparece <code>text/html</code>, podrías haber recibido una página de error. Si HEAD devuelve <code>405</code>, comprueba con GET en el paso 4.</p></section>
+<section id="redirect"><h2>3. Seguir un enlace que cambió de destino</h2>
+<p>Prueba la dirección de SecNotes sin la barra final. <code>-L</code> sigue las redirecciones y <code>-I</code> permite ver las cabeceras de cada salto.</p>
+<pre><code>curl -IL https://yorve.github.io/secnotes</code></pre>
+<p><strong>Qué mirar.</strong> Busca un estado <code>301</code> o <code>302</code> y la cabecera <code>Location</code>. Compara el destino con la URL original. Aquí el cambio esperado es la barra final en <code>/secnotes/</code>. El último bloque debe indicar <code>200</code>.</p></section>
+<section id="status"><h2>4. Comprobar el estado sin llenar la terminal</h2>
+<p>Para verificar un enlace con GET, descarta el cuerpo con <code>-o /dev/null</code>. La opción <code>-sS</code> oculta el progreso y conserva los mensajes de error. Con <code>-w</code> eliges qué imprimir.</p>
+<pre><code>curl -sSL -o /dev/null -w '%{http_code} %{url_effective}\n' https://yorve.github.io/secnotes</code></pre>
+<p><strong>Salida de ejemplo</strong></p><pre>200 https://yorve.github.io/secnotes/</pre>
+<p>Un <code>404</code> indica que no se encontró el recurso. Con <code>403</code> el servidor rechazó el acceso. Si ves <code>000</code>, lee el error de curl. No se obtuvo un código HTTP válido.</p></section>
+<section id="download"><h2>5. Descargar un archivo JSON</h2>
+<p>Ejecuta el comando en una carpeta de práctica. <code>-o</code> asigna el nombre local y <code>-f</code> hace que curl marque como fallo respuestas como 404 o 500.</p>
+<pre><code>curl -fSL -o indice-secnotes.json https://yorve.github.io/secnotes/search.json</code></pre>
+<p><strong>Qué mirar.</strong> El contenido queda en el archivo. Ábrelo y busca campos como <code>title</code> y <code>url</code>. Si ya existe un archivo con ese nombre, elige otro para evitar sobrescribirlo.</p></section>
+<section id="time"><h2>6. Medir cuánto tarda la respuesta</h2>
+<p>Cuando una página se sienta lenta, compara el tiempo hasta recibir el primer byte con el tiempo total. <code>--max-time 15</code> limita la prueba a 15 segundos.</p>
+<pre><code>curl -sS --max-time 15 -o /dev/null -w 'Primer byte: %{time_starttransfer} s\nTotal: %{time_total} s\n' https://yorve.github.io/secnotes/</code></pre>
+<p><strong>Cómo interpretarlo.</strong> Si el primer byte llega a los 0,30 segundos y el total es 0,35, la descarga posterior duró unos 0,05 segundos. La espera inicial incluye red y procesamiento. Repite la medición antes de atribuir la demora al servidor. Esta prueba mide el HTML, sin imágenes ni scripts adicionales.</p></section>
+<section><h2>Para tus próximas pruebas</h2><p>Usa comillas alrededor de las direcciones que contengan <code>&amp;</code>. Si falla la validación TLS, revisa la fecha del equipo y el certificado. Al compartir resultados, oculta cookies y cabeceras de autorización.</p>
+<a href="https://curl.se/docs/manpage.html">Consultar el manual oficial de curl</a>
+{% for post in site.posts %}{% if post.path contains 'TheHackerLabs-SNAKE' %}<p><a href="{{ post.url | relative_url }}#herramientas-snake">Ver las herramientas del laboratorio Snake</a></p>{% endif %}{% endfor %}
+<a href="#curl">Volver al inicio de la guía</a></section>
+</article></main></div>
 <script src="{{ '/assets/js/theme.js' | relative_url }}" defer></script>
-<script>
-const finder=document.querySelector('#finder'),search=finder.querySelector('input'),topic=finder.querySelector('select');
-const guides=Array.from(document.querySelectorAll('.guide'));
-finder.hidden=false;
-function filter(){
-  for(const guide of guides) guide.hidden=!!(topic.value && guide.dataset.topic!==topic.value)||!guide.querySelector('summary').textContent.toLowerCase().includes(search.value.trim().toLowerCase());
-  document.querySelector('#empty').hidden=guides.some(g=>!g.hidden);
-}
-function reveal(){
-  const g=guides.find(g=>'#'+g.id===location.hash);
-  if(!g)return;
-  search.value=topic.value='';
-  filter();
-  g.open=true;
-  g.scrollIntoView();
-}
-finder.addEventListener('input',filter);
-window.addEventListener('hashchange',reveal);
-document.querySelector('a[href="#curl"]').onclick=()=>{if(location.hash==='#curl')reveal()};
-reveal();
-</script></body></html>
+</body></html>
