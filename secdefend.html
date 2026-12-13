@@ -32,7 +32,8 @@ permalink: /secdefend/
 <p class="tag">SECDEFEND · CASO 01</p><h1>¿Fue realmente Camila?</h1>
 <p class="lead">Camila no reconoce un inicio de sesión en su correo. Revisa los cinco registros y decide si cerrarías la alerta o seguirías investigando.</p>
 <p class="muted">10–15 minutos · Gratis · Sin registro. Todos los datos son ficticios y el ejercicio es defensivo.</p>
-<button id="sd-start" type="button" hidden>Investigar el caso</button></header>
+<button id="sd-start" type="button" hidden>Investigar el caso</button>
+<p><a href="#caso-02">Probar el Caso 02: ¿Puedes cerrar el cambio?</a></p></header>
 <section id="sd-case" class="panel" aria-labelledby="sd-evidence"><h2 id="sd-evidence" tabindex="-1">La evidencia</h2>
 <details><summary>Primera vez leyendo un registro · 1 minuto</summary><p><strong>Hora:</strong> cuándo ocurrió. <strong>Cuenta:</strong> a quién corresponde. <strong>Origen:</strong> desde qué conexión quedó registrado. <strong>Resultado:</strong> si el sistema aceptó o rechazó el intento.</p><p>Ejemplo: «08:30 · Leo · Origen C · Fallido» indica que se rechazó un intento para la cuenta de Leo. El registro no dice quién estaba detrás.</p></details>
 <section class="log-tools" id="sd-log-tools" aria-label="Orden y filtros de registros" hidden>
@@ -72,7 +73,146 @@ permalink: /secdefend/
 <p>Para Camila hubo tres intentos fallidos seguidos de uno exitoso desde Origen A. El registro de Bruno corresponde a otra cuenta. La secuencia justifica investigar, pero no identifica a quien se conectó.</p>
 <p><strong>Siguiente paso:</strong> confirma con Camila por un canal confiable y revisa la sesión, el dispositivo o los registros de verificación en dos pasos.</p>
 <div id="sd-report-block" hidden><label for="sd-report">Tu mini-informe para copiar</label><textarea id="sd-report" rows="6" readonly></textarea><button id="sd-copy" type="button">Copiar mini-informe</button><p id="sd-copy-status" role="status"></p></div>
-<p><a href="{{ '/noticias.html' | relative_url }}">Volver a SecNews</a> · <a href="{{ '/' | relative_url }}">Ir a SecNotes</a></p></section></main>
+<p><a href="{{ '/noticias.html' | relative_url }}">Volver a SecNews</a> · <a href="{{ '/' | relative_url }}">Ir a SecNotes</a></p></section>
+<article id="caso-02" class="panel" aria-labelledby="sd2-title">
+<header><p class="tag">SECDEFEND · CASO 02</p><h2 id="sd2-title" tabindex="-1">¿Puedes cerrar el cambio?</h2>
+<p class="lead">Retira un acceso que el equipo ya no necesita y comprueba que soporte todavía puede entrar al servidor.</p>
+<p class="muted">10–15 minutos · Gratis · Sin cuenta para practicar · Datos ficticios</p></header>
+<details><summary>Primera vez haciendo hardening</summary><p>Hardening es reducir riesgos en un sistema sin romper lo que el equipo necesita. Que un servicio «escuche» indica que acepta conexiones en un puerto; aún falta comprobar que la persona autorizada puede iniciar sesión.</p></details>
+<section aria-labelledby="sd2-step1"><h3 id="sd2-step1">1. Elige qué conservar</h3>
+<div class="table-wrap" role="region" aria-label="Evidencia inicial" tabindex="0"><table><caption>Servicios y acceso de recuperación</caption><thead><tr><th scope="col">Servicio</th><th scope="col">Evidencia</th></tr></thead><tbody>
+<tr><th scope="row">SSH · 22</th><td>Soporte lo usa y probó que podía iniciar sesión.</td></tr>
+<tr><th scope="row">Telnet · 23</th><td>Escucha y no cifra la sesión. El equipo confirmó que la tarea antigua ya no lo usa.</td></tr>
+<tr><th scope="row">Consola de la VM</th><td>El acceso de recuperación está probado.</td></tr>
+</tbody></table></div>
+<form id="sd2-first" hidden><fieldset><legend>¿Qué harías?</legend>
+<label class="choice"><input required type="radio" name="service" value="both"> Mantener ambos servicios.</label>
+<label class="choice"><input required type="radio" name="service" value="telnet"> Retirar Telnet y conservar SSH.</label>
+<label class="choice"><input required type="radio" name="service" value="ssh"> Retirar SSH y conservar Telnet.</label>
+</fieldset><button type="submit">Comprobar decisión</button></form><p id="sd2-feedback1" role="status"></p></section>
+<section id="sd2-check" aria-labelledby="sd2-step2"><h3 id="sd2-step2" tabindex="-1">2. Revisa el resultado</h3>
+<p>Se desactivó Telnet. El equipo hizo otra revisión local para comprobar qué servicios escuchan.</p>
+<div class="table-wrap" role="region" aria-label="Resultados antes y después" tabindex="0"><table><caption>Comprobaciones del cambio</caption><thead><tr><th scope="col">Prueba</th><th scope="col">Antes</th><th scope="col">Después</th></tr></thead><tbody>
+<tr><th scope="row">Telnet escucha en el puerto 23</th><td>Sí</td><td>No</td></tr>
+<tr><th scope="row">SSH escucha en el puerto 22</th><td>Sí</td><td>Sí</td></tr>
+<tr><th scope="row">Soporte inicia sesión por SSH</th><td>Correcto</td><td>Sin probar</td></tr>
+</tbody></table></div>
+<form id="sd2-second" hidden><fieldset><legend>¿Puedes dar por cerrado el cambio?</legend>
+<label class="choice"><input required type="radio" name="verification" value="close"> Sí, porque SSH sigue escuchando.</label>
+<label class="choice"><input required type="radio" name="verification" value="undo"> No; volvería atrás de inmediato.</label>
+<label class="choice"><input required type="radio" name="verification" value="test"> Aún no; probaría una nueva sesión desde el equipo de soporte.</label>
+</fieldset><button type="submit">Comprobar decisión</button></form><p id="sd2-feedback2" role="status"></p></section>
+<noscript><details><summary>Ver la explicación tras responder</summary><p>Retira Telnet: el equipo no lo necesita y no cifra la sesión. Conserva SSH. Antes de cerrar el cambio, prueba un inicio de sesión nuevo desde el equipo de soporte: que el puerto 22 siga escuchando no demuestra que el acceso funcione.</p></details></noscript>
+<section id="sd2-writeup" aria-labelledby="sd2-step3"><h3 id="sd2-step3" tabindex="-1">3. Escribe tu mini-informe</h3>
+<p class="muted" id="sd2-privacy">Tu texto no se envía. Si quieres compartirlo en los comentarios, copia solo lo que quieras hacer público.</p>
+<label for="sd2-observed">Qué observé</label><textarea id="sd2-observed" rows="2" maxlength="400" placeholder="¿Qué cambió en las comprobaciones?" aria-describedby="sd2-privacy"></textarea>
+<label for="sd2-conclusion">Qué concluyo</label><textarea id="sd2-conclusion" rows="2" maxlength="400" placeholder="¿Qué puedes afirmar con las pruebas?"></textarea>
+<label for="sd2-next">Qué verificaría después</label><textarea id="sd2-next" rows="2" maxlength="400" placeholder="¿Qué falta antes de cerrar el cambio?"></textarea>
+<button id="sd2-copy" type="button" hidden>Copiar mini-informe</button><p id="sd2-copy-status" role="status"></p>
+<textarea id="sd2-fallback" aria-label="Mini-informe para copiar manualmente" readonly hidden rows="5"></textarea>
+</section>
+<section id="comentarios-caso-02" aria-labelledby="sd2-comments"><h3 id="sd2-comments">Comentarios del Caso 02</h3>
+<p>¿Darías por cerrado el cambio? Comparte qué evidencia te faltó o qué probarías antes de cerrarlo.</p>
+<p class="muted">Los comentarios son públicos. No incluyas contraseñas, datos personales ni registros reales. No necesitas cuenta para resolver el ejercicio.</p>
+<p><a href="https://github.com/yorve/secnotes/issues/4#issuecomment-new">Responder en GitHub</a> · Necesitas cuenta de GitHub solo para comentar.</p>
+<button id="sd2-load-comments" type="button" hidden>Leer respuestas aquí</button>
+<p id="sd2-comment-status" role="status"></p><div id="sd2-replies"></div>
+</section>
+</article>
+<script>
+(() => {
+  'use strict';
+  const get = id => document.getElementById('sd2-' + id);
+  const first = get('first'), second = get('second'), check = get('check'), writeup = get('writeup');
+  const reveal = (section, heading) => { section.hidden = false; get(heading).focus(); };
+  check.hidden = writeup.hidden = true;
+  first.hidden = second.hidden = get('copy').hidden = false;
+  first.addEventListener('submit', e => {
+    e.preventDefault();
+    const value = new FormData(first).get('service');
+    if (value === 'telnet') {
+      get('feedback1').textContent = 'Bien: Telnet no se usa y no cifra la sesión. Mantienes SSH y el acceso de recuperación.';
+      first.querySelector('fieldset').disabled = true;
+      first.querySelector('button').disabled = true;
+      reveal(check, 'step2');
+    } else {
+      get('feedback1').textContent = value === 'ssh' ? 'Soporte todavía usa SSH. Revisa qué servicio dejó de ser necesario.' : 'Conservar ambos mantiene un acceso sin cifrado que el equipo ya no necesita. Vuelve a mirar la evidencia.';
+    }
+  });
+  second.addEventListener('submit', e => {
+    e.preventDefault();
+    const value = new FormData(second).get('verification');
+    if (value === 'test') {
+      get('feedback2').textContent = 'Correcto: escuchar en el puerto 22 no prueba que soporte pueda autenticarse. Conserva la sesión de administración mientras pruebas otra; si falla, usa la consola de recuperación.';
+      second.querySelector('fieldset').disabled = true;
+      second.querySelector('button').disabled = true;
+      reveal(writeup, 'step3');
+    } else {
+      get('feedback2').textContent = value === 'close' ? 'El puerto 22 sigue escuchando, pero nadie ha probado todavía si soporte puede entrar.' : 'Aún no hay evidencia de que SSH falle. Prueba primero el acceso desde el equipo autorizado.';
+    }
+  });
+  get('copy').addEventListener('click', async () => {
+    const fields = [['observed', 'Qué observé'], ['conclusion', 'Qué concluyo'], ['next', 'Qué verificaría después']];
+    const values = fields.map(([id]) => get(id).value.trim());
+    if (!values.some(Boolean)) {
+      get('copy-status').textContent = 'Escribe al menos una respuesta para copiar el mini-informe.';
+      get('observed').focus();
+      return;
+    }
+    const report = ['SecDefend · Caso 02', ...fields.map(([, label], i) => label + ': ' + (values[i] || '(sin completar)'))].join('\n');
+    try {
+      await navigator.clipboard.writeText(report);
+      get('fallback').hidden = true;
+      get('copy-status').textContent = 'Mini-informe copiado.';
+    } catch {
+      const field = get('fallback');
+      field.value = report;
+      field.hidden = false;
+      field.focus();
+      field.select();
+      get('copy-status').textContent = 'Texto seleccionado. Cópialo con tu teclado o el menú del dispositivo.';
+    }
+  });
+  const loadComments = get('load-comments');
+  if (typeof window.fetch === 'function') {
+    loadComments.hidden = false;
+    loadComments.addEventListener('click', async () => {
+      loadComments.disabled = true;
+      const status = get('comment-status'), replies = get('replies');
+      status.textContent = 'Cargando respuestas…';
+      try {
+        const response = await fetch('https://api.github.com/repos/yorve/secnotes/issues/4/comments?per_page=20', {
+          credentials: 'omit', referrerPolicy: 'no-referrer', headers: { Accept: 'application/vnd.github+json' }
+        });
+        if (!response.ok) throw new Error('GitHub no disponible');
+        const comments = await response.json();
+        if (!Array.isArray(comments)) throw new Error('Respuesta inesperada');
+        const fragment = document.createDocumentFragment();
+        for (const comment of comments) {
+          if (typeof comment?.body !== 'string' || !Number.isSafeInteger(comment.id)) continue;
+          const item = document.createElement('div'), author = document.createElement('strong');
+          const body = document.createElement('p'), link = document.createElement('a');
+          author.textContent = comment.user?.login || 'Usuario de GitHub';
+          body.textContent = comment.body.length > 650 ? comment.body.slice(0, 650) + '…' : comment.body;
+          body.style.whiteSpace = 'pre-wrap';
+          body.style.overflowWrap = 'anywhere';
+          link.href = 'https://github.com/yorve/secnotes/issues/4#issuecomment-' + comment.id;
+          link.textContent = 'Ver en GitHub';
+          item.append(author, body, link, document.createElement('hr'));
+          fragment.append(item);
+        }
+        replies.replaceChildren(fragment);
+        status.textContent = comments.length ? 'Para ver el hilo completo, abre GitHub.' : 'Todavía no hay respuestas. Puedes dejar la primera en GitHub.';
+      } catch {
+        status.textContent = 'No se pudieron cargar las respuestas aquí. Abre el hilo en GitHub para verlas.';
+      } finally {
+        loadComments.disabled = false;
+      }
+    });
+  }
+})();
+</script>
+</main>
 <script>
 (() => {
   'use strict';
