@@ -114,7 +114,7 @@ permalink: /secdefend/
 <section id="comentarios-caso-02" aria-labelledby="sd2-comments"><h3 id="sd2-comments">Comentarios del Caso 02</h3>
 <p>¿Darías por cerrado el cambio? Comparte qué evidencia te faltó o qué probarías antes de cerrarlo.</p>
 <p class="muted">Los comentarios son públicos. No incluyas contraseñas, datos personales ni registros reales. No necesitas cuenta para resolver el ejercicio.</p>
-<p><a href="https://github.com/yorve/secnotes/issues/4#issuecomment-new">Responder en GitHub</a> · Necesitas cuenta de GitHub solo para comentar.</p>
+<p><a href="https://github.com/yorve/secnotes/issues/4">Responder en GitHub</a> · Necesitas cuenta de GitHub solo para comentar.</p>
 <button id="sd2-load-comments" type="button" hidden>Leer respuestas aquí</button>
 <p id="sd2-comment-status" role="status"></p><div id="sd2-replies"></div>
 </section>
@@ -227,10 +227,13 @@ permalink: /secdefend/
     ['confirmed', 'Todavía no hay pruebas suficientes para dar el compromiso por confirmado.'],
     ['investigate', 'Buena decisión: investigaría antes de dar el compromiso por confirmado.']
   ]);
-  let started = false, completed = false;
-  exercise.hidden = true; start.hidden = false; form.hidden = false; track('vista');
+  let started = false, completed = false, viewed = false;
+  const trackView = () => { if (!viewed) { viewed = true; track('vista'); } };
+  exercise.hidden = true; start.hidden = false; form.hidden = false;
+  if (!['#caso-02', '#comentarios-caso-02'].includes(location.hash)) trackView();
   start.addEventListener('click', () => {
     if (started) return;
+    trackView();
     started = true; exercise.hidden = false; start.hidden = true; get('evidence').focus(); track('inicio');
   });
   form.addEventListener('submit', e => {
