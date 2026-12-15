@@ -12,7 +12,11 @@ permalink: /secdefend/
 <link rel="icon" href="{{ '/favicon.ico' | relative_url }}">
 <style>
 :root{color-scheme:dark light;--bg:#101619;--fg:#eef4f3;--muted:#b6c7c6;--panel:#172124;--line:#567071;--accent:#87f0b8;--btn:#07251a}
-@media(prefers-color-scheme:light){:root{--bg:#f5f8f7;--fg:#152322;--muted:#405755;--panel:#fff;--line:#819b97;--accent:#07593c;--btn:#fff}}
+@media(prefers-color-scheme:light){:root:not([data-theme]){--bg:#f5f8f7;--fg:#152322;--muted:#405755;--panel:#fff;--line:#819b97;--accent:#07593c;--btn:#fff}}
+:root[data-theme=light]{color-scheme:light;--bg:#f5f8f7;--fg:#152322;--muted:#405755;--panel:#fff;--line:#819b97;--accent:#07593c;--btn:#fff}
+:root[data-theme=dark]{color-scheme:dark}
+:root{--text:var(--fg);--card:var(--panel);--border:var(--line)}
+.sd-nav{max-width:72rem}.sn-site-footer{margin:0 auto;padding:1.25rem clamp(.85rem,4vw,1.75rem);max-width:49rem;border-top:1px solid var(--line);color:var(--muted)}
 *,*::before,*::after{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.6 system-ui,sans-serif}.wrap{max-width:49rem;margin-inline:auto;padding-inline:clamp(.85rem,4vw,1.75rem)}nav{display:flex;flex-wrap:wrap;gap:1.25rem;padding-block:1rem;border-bottom:1px solid var(--line)}main{padding-block:2rem 3rem}h1,h2,h3,legend{line-height:1.25}h1{font-size:clamp(2rem,7vw,3.4rem);margin:.35rem 0 .75rem}.tag{color:var(--accent);font-weight:750;letter-spacing:.08em}.lead{font-size:1.12rem;max-width:56ch}.muted,caption{color:var(--muted)}a{color:var(--accent);text-underline-offset:.2em}.panel{margin-top:1.5rem;padding:clamp(.8rem,4vw,1.5rem);border:1px solid var(--line);border-radius:1rem;background:var(--panel)}details,fieldset{border:1px solid var(--line);border-radius:.55rem;padding:.65rem .8rem;margin:.8rem 0;min-width:0}summary{cursor:pointer;font-weight:650}.table-wrap{overflow:auto;margin-block:1rem}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}caption{text-align:left;margin-bottom:.45rem}th,td{text-align:left;padding:.5rem clamp(.3rem,2vw,.65rem);border-bottom:1px solid var(--line)}legend,label{font-weight:700}.choice{display:flex;align-items:baseline;gap:.6rem;padding:.55rem .3rem;font-weight:500;cursor:pointer}input[type=radio]{flex:none;accent-color:var(--accent)}textarea{display:block;width:100%;margin:.3rem 0 .85rem;border:1px solid var(--line);border-radius:.45rem;padding:.6rem;font:inherit;background:var(--bg);color:var(--fg);resize:vertical}button{border:1px solid transparent;border-radius:.6rem;padding:.68rem .95rem;background:var(--accent);color:var(--btn);font:inherit;font-weight:750;cursor:pointer;max-width:100%}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.skip{position:absolute;top:0;left:0;transform:translateY(-110%);background:var(--panel);padding:.6rem;z-index:1}.skip:focus{transform:none}
 </style><style>
 .log-tools[hidden]{display:none!important}
@@ -27,13 +31,14 @@ permalink: /secdefend/
 <link rel="stylesheet" href="{{ '/assets/css/sections.css' | relative_url }}">
 </head><body>
 <a class="skip" href="#main">Saltar al contenido</a>
-<nav class="wrap sn-menu" aria-label="Navegación principal">{% include sections.html %}</nav>
+<div class="wrap sd-nav">{% include nav.html %}</div>
 <main class="wrap" id="main"><header>
 <p class="tag">SECDEFEND · CASO 01</p><h1>¿Fue realmente Camila?</h1>
 <p class="lead">Camila no reconoce un inicio de sesión en su correo. Revisa los cinco registros y decide si cerrarías la alerta o seguirías investigando.</p>
 <p class="muted">10–15 minutos · Gratis · Sin registro. Todos los datos son ficticios y el ejercicio es defensivo.</p>
-<button id="sd-start" type="button" hidden>Investigar el caso</button>
-<p><a href="#caso-02">Probar el Caso 02: ¿Puedes cerrar el cambio?</a></p></header>
+<p><strong>¿Primera vez en SecDefend?</strong> Empieza por el Caso 01: ordena los registros y decide qué investigarías.</p>
+<button id="sd-start" type="button" hidden>Empezar el Caso 01</button>
+<p>¿Ya lo hiciste? <a href="#caso-02">Ir al Caso 02: ¿Puedes cerrar el cambio?</a></p></header>
 <section id="sd-case" class="panel" aria-labelledby="sd-evidence"><h2 id="sd-evidence" tabindex="-1">La evidencia</h2>
 <details><summary>Primera vez leyendo un registro · 1 minuto</summary><p><strong>Hora:</strong> cuándo ocurrió. <strong>Cuenta:</strong> a quién corresponde. <strong>Origen:</strong> desde qué conexión quedó registrado. <strong>Resultado:</strong> si el sistema aceptó o rechazó el intento.</p><p>Ejemplo: «08:30 · Leo · Origen C · Fallido» indica que se rechazó un intento para la cuenta de Leo. El registro no dice quién estaba detrás.</p></details>
 <section class="log-tools" id="sd-log-tools" aria-label="Orden y filtros de registros" hidden>
@@ -73,7 +78,7 @@ permalink: /secdefend/
 <p>Para Camila hubo tres intentos fallidos seguidos de uno exitoso desde Origen A. El registro de Bruno corresponde a otra cuenta. La secuencia justifica investigar, pero no identifica a quien se conectó.</p>
 <p><strong>Siguiente paso:</strong> confirma con Camila por un canal confiable y revisa la sesión, el dispositivo o los registros de verificación en dos pasos.</p>
 <div id="sd-report-block" hidden><label for="sd-report">Tu mini-informe para copiar</label><textarea id="sd-report" rows="6" readonly></textarea><button id="sd-copy" type="button">Copiar mini-informe</button><p id="sd-copy-status" role="status"></p></div>
-<p><a href="{{ '/noticias.html' | relative_url }}">Volver a SecNews</a> · <a href="{{ '/' | relative_url }}">Ir a SecNotes</a></p></section>
+<p><a href="#caso-02">Continuar al Caso 02</a> · <a href="{{ '/noticias.html' | relative_url }}">Volver a SecNews</a> · <a href="{{ '/' | relative_url }}">Ir a SecNotes</a></p></section>
 <article id="caso-02" class="panel" aria-labelledby="sd2-title">
 <header><p class="tag">SECDEFEND · CASO 02</p><h2 id="sd2-title" tabindex="-1">¿Puedes cerrar el cambio?</h2>
 <p class="lead">Retira un acceso que el equipo ya no necesita y comprueba que soporte todavía puede entrar al servidor.</p>
@@ -222,6 +227,7 @@ permalink: /secdefend/
 })();
 </script>
 </main>
+{% include site-footer.html %}
 <script>
 (() => {
   'use strict';
@@ -304,4 +310,5 @@ permalink: /secdefend/
   byId('tools').hidden = false;
 })();
 </script>
+<script src="{{ '/assets/js/theme.js' | relative_url }}" defer></script>
 </body></html>

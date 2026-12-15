@@ -215,8 +215,10 @@ description: "SecNews: incidentes, vulnerabilidades, defensa y regulación de IA
 
   <div id="list">
     {% for edition in valid_editions %}
-    <section class="edition" aria-labelledby="{{ edition.slug | escape }}">
-      <h2 class="edition-title" id="{{ edition.slug | escape }}">{{ edition.title | escape }}</h2>
+    {% assign edition_id = edition.slug %}
+    {% if edition.path contains '2026-11-27-noticias-ia.md' %}{% assign edition_id = 'noticias-ia-2026-11-27' %}{% endif %}
+    <section class="edition" aria-labelledby="{{ edition_id | escape }}">
+      <h2 class="edition-title" id="{{ edition_id | escape }}">{{ edition.title | escape }}</h2>
       {% assign stories = edition.noticias | sort: "fecha" | reverse %}
       {% for news in stories %}
       <article class="item" data-category="{{ news.categoria | escape }}" data-search="{{ news.titulo | append: ' ' | append: news.resumen | append: ' ' | append: news.fuente | append: ' ' | append: news.categoria | escape }}">

@@ -185,6 +185,8 @@ permalink: /stats/
 
 ## Cobertura por plataforma
 
+El gráfico cuenta artículos con etiquetas de plataforma reconocidas. Un artículo sin una de esas etiquetas no aparece aquí, y uno con varias puede sumar en más de una barra. No es un recuento de visitas ni un desglose exhaustivo del total.
+
 <div class="bar-list">
   {% if total > 0 %}
   {% assign platforms = "Metasploitable 2:" | append: ms2_posts | append: "|DockerLabs:" | append: plat_dockerlabs | append: "|TheHackerLabs:" | append: plat_thl | append: "|VulnHub:" | append: plat_vulnhub | append: "|TryHackMe:" | append: plat_thm | append: "|HackTheBox:" | append: plat_htb | append: "|CyberAcademy:" | append: plat_cyber | split: "|" %}

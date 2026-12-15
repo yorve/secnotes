@@ -233,6 +233,13 @@ layout: null
         pre { background: var(--code-bg) !important; border: 1px solid var(--border); padding: 15px; border-radius: 8px; position: relative; overflow-x: auto; line-height: 1.5; }
         .markdown-content pre code { display: block; background: transparent; padding: 0; border-radius: 0; color: var(--code-text); font-family: monospace; }
 
+        .sidebar-menu-toggle[hidden] { display: none; }
+        @media (max-width: 900px) {
+            .sidebar-menu-toggle:not([hidden]) { display: inline-flex; align-items:center; min-height:44px; padding:.45rem .9rem; border:1px solid var(--border); border-radius:6px; background:var(--sidebar-bg); color:var(--text); font:inherit; cursor:pointer; vertical-align:middle; }
+            .sidebar-menu-toggle[aria-expanded="false"]:not([hidden]) + .sidebar-nav { display:none; }
+            .sidebar:has(.sidebar-menu-toggle:not([hidden])) .sidebar-logo img { width:42px; vertical-align:middle; margin-right:.5rem; }
+            .sidebar:has(.sidebar-menu-toggle[aria-expanded="false"]:not([hidden])) .sidebar-footer { display:none; }
+        }
         /* Responsivo */
         @media (max-width: 1100px) {
             body { flex-direction: column; }
@@ -306,7 +313,8 @@ layout: null
                     <img src="{{ site.baseurl }}/ico.jpg" alt="Logo">
                 </a>
                 
-      <nav class="sidebar-nav" aria-label="Navegación principal">
+      <button type="button" class="sidebar-menu-toggle" aria-controls="site-sidebar-nav" aria-expanded="false" hidden>Menú</button>
+      <nav id="site-sidebar-nav" class="sidebar-nav" aria-label="Navegación principal">
 {% include sections.html %}
     <a href="{{ '/empieza-aqui/' | relative_url }}" class="side-link"{% if page.url == "/empieza-aqui/" %} aria-current="page"{% endif %}><i class="fas fa-compass" aria-hidden="true"></i> Empieza aquí</a>
     <a href="{{ site.baseurl }}/metasploitable2" class="side-link">
@@ -339,7 +347,7 @@ layout: null
             {% else %}
                 <a href="{{ site.baseurl }}/" class="volver" style="color: var(--accent); text-decoration: none;">← Volver al inicio</a>
             {% endif %}
-            {% if page.collection == 'posts' %}<nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="{{ '/' | relative_url }}">Inicio</a> / <a href="{{ '/articulos/' | relative_url }}">Artículos</a> / <span>{{ page.title | escape }}</span></nav>{% endif %}
+            {% if page.collection == 'posts' %}<nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="{{ '/' | relative_url }}">Inicio</a> / <a href="{{ '/articulos/' | relative_url }}">Laboratorios</a> / <span>{{ page.title | escape }}</span></nav>{% endif %}
             <h1>{{ page.title | escape }}</h1>
             <div class="post-meta">
                 {% if page.date %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%d/%m/%Y' }}</time>{% if page.last_modified_at %} · Actualizado: {{ page.last_modified_at | date: '%d/%m/%Y' }}{% endif %}{% else %}SecNotes · Guías y recursos{% endif %}
@@ -369,5 +377,6 @@ layout: null
         });
     </script>
 <script src="{{ '/assets/js/theme.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/sidebar-menu.js' | relative_url }}" defer></script>
 </body>
 </html>

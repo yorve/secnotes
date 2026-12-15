@@ -213,6 +213,7 @@ description: "Serie completa de hardening para Metasploitable 2 en español: aud
             transform: translateX(4px);
         }
     </style>
+<link rel="stylesheet" href="{{ '/assets/css/sections.css' | relative_url }}">
 </head>
 <body>
     <!-- Capturamos y contamos dinámicamente los posts del laboratorio -->
@@ -220,18 +221,7 @@ description: "Serie completa de hardening para Metasploitable 2 en español: aud
     {% assign total_audits = series_posts.size %}
 
     <div class="container">
-        <!-- Cabecera reorganizada para incluir el botón en un contenedor Flex -->
-        <div class="header-nav">
-            <a href="{{ site.baseurl }}/" class="back-link">← [cd ..] Volver al inicio</a>
-            <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-                <a href="{{ '/noticias.html' | relative_url }}" class="back-link">SecNews</a>
-                <a href="{{ '/stats/' | relative_url }}" class="back-link">Estadísticas</a>
-                <button id="theme-toggle" class="theme-btn-nav" aria-label="Cambiar modo de color">
-                    <i class="fas fa-sun" id="theme-icon" aria-hidden="true"></i>
-                </button>
-            </div>
-        </div>
-        
+        {% include nav.html %}
         <h1>>_ PROYECTO: HARDENING METASPLOITABLE 2</h1>
         
         <div class="project-card">
