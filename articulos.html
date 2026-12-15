@@ -18,6 +18,6 @@ permalink: /articulos/
   {% if year != archive_year %}{% unless forloop.first %}</ul>{% endunless %}<h2>{{ year }}</h2><ul class="archive-list">{% assign archive_year = year %}{% endif %}
   {% assign display_title = post.title %}
   {% if post.tags contains 'Metasploitable 2' %}{% unless display_title contains 'Metasploitable 2' %}{% capture display_title %}Hardening de {{ post.title }} en Metasploitable 2{% endcapture %}{% endunless %}{% endif %}
-  <li><a href="{{ post.url | relative_url }}">{{ display_title | escape }}</a><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%d/%m/%Y' }}</time></li>
+  <li><a href="{{ post.url | relative_url }}">{{ display_title | escape }}{% if post.path contains 'CyberAcademy-Deloitte.md' %} · edición de {{ post.date | date: '%m/%Y' }}{% endif %}</a><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%d/%m/%Y' }}</time></li>
   {% if forloop.last %}</ul>{% endif %}
 {% endfor %}

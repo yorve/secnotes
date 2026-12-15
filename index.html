@@ -58,6 +58,7 @@ image: /assets/img/secnotes-social.png
     <section aria-labelledby="catalog-title">
       <h2 id="catalog-title" tabindex="-1">Explora el conocimiento</h2>
       <p class="catalog-intro">Writeups y guías de laboratorio. Filtra por técnica o sistema para encontrar tu siguiente práctica.</p>
+      <aside aria-label="Selección para principiantes"><p><strong>Para principiantes:</strong> <a href="{{ '/secdefend/' | relative_url }}?desde=secnotes">leer tus primeros registros</a> · <a href="{{ '/sectools/' | relative_url }}#curl">practicar curl</a> · <a href="{{ '/secdefend/' | relative_url }}?desde=secnotes#caso-02">verificar un cambio de seguridad</a>.</p></aside>
       <div id="catalog-controls" hidden>
         <div class="filters">
           <label for="search-input">Buscar<input id="search-input" type="search" placeholder="Máquina, técnica o herramienta…" autocomplete="off"></label>
@@ -75,7 +76,7 @@ image: /assets/img/secnotes-social.png
         <article class="post-card" data-search="{{ search_text | normalize_whitespace | escape }}" data-tags="{{ post.tags | jsonify | escape }}" data-system="{{ system }}">
           <a href="{{ post.url | relative_url }}" class="post-banner" tabindex="-1" aria-hidden="true">{% if post.img %}<img src="{{ post.img | relative_url }}" alt="" width="640" height="360" loading="lazy" decoding="async">{% else %}<img src="{{ '/ico.jpg' | relative_url }}" alt="" width="640" height="360" loading="lazy" decoding="async" style="object-fit:contain">{% endif %}</a>
           <div class="post-info">
-            <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+            <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}{% if post.path contains 'CyberAcademy-Deloitte.md' %} · edición de {{ post.date | date: '%m/%Y' }}{% endif %}</a></h3>
             <p>{{ post.description | default: post.excerpt | strip_html | normalize_whitespace | truncatewords: 28 | escape }}</p>
             <div class="post-tags">{% for tag in post.tags limit: 5 %}<a class="tag" href="{{ '/tags/' | relative_url }}#tag-{{ tag | downcase | slugify }}">{{ tag | escape }}</a>{% endfor %}</div>
             <div class="post-meta"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%d/%m/%Y' }}</time> · {% assign words = post.content | number_of_words %}{{ words | plus: 249 | divided_by: 250 | at_least: 1 }} min de lectura</div>
