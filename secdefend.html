@@ -125,11 +125,19 @@ permalink: /secdefend/
   const get = id => document.getElementById('sd2-' + id);
   const first = get('first'), second = get('second'), check = get('check'), writeup = get('writeup');
   const reveal = (section, heading) => { section.hidden = false; get(heading).focus(); };
+  const sent = new Set();
+  const track = name => {
+    if (sent.has(name) || typeof window.gtag !== 'function') return;
+    sent.add(name);
+    window.gtag('event', name);
+  };
   check.hidden = writeup.hidden = true;
   first.hidden = second.hidden = get('copy').hidden = false;
   first.addEventListener('submit', e => {
     e.preventDefault();
     const value = new FormData(first).get('service');
+    if (!value) return;
+    track('sd_c02_inicio');
     if (value === 'telnet') {
       get('feedback1').textContent = 'Bien: Telnet no se usa y no cifra la sesión. Mantienes SSH y el acceso de recuperación.';
       first.querySelector('fieldset').disabled = true;
@@ -142,11 +150,12 @@ permalink: /secdefend/
   second.addEventListener('submit', e => {
     e.preventDefault();
     const value = new FormData(second).get('verification');
-    if (value === 'test') {
+    if (value === 'test' && !check.hidden) {
       get('feedback2').textContent = 'Correcto: escuchar en el puerto 22 no prueba que soporte pueda autenticarse. Conserva la sesión de administración mientras pruebas otra; si falla, usa la consola de recuperación.';
       second.querySelector('fieldset').disabled = true;
       second.querySelector('button').disabled = true;
       reveal(writeup, 'step3');
+      track('sd_c02_fin');
     } else {
       get('feedback2').textContent = value === 'close' ? 'El puerto 22 sigue escuchando, pero nadie ha probado todavía si soporte puede entrar.' : 'Aún no hay evidencia de que SSH falle. Prueba primero el acceso desde el equipo autorizado.';
     }
