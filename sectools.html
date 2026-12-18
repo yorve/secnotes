@@ -33,7 +33,8 @@ section{scroll-margin-top:1rem}
 <header class="hero"><span class="eyebrow">SecTools · Herramientas en el laboratorio</span>
 <h1>Primeros pasos con curl</h1>
 <p>Con curl puedes pedir una página desde la terminal. Prueba primero el comando solo y luego añade una opción a la vez.</p>
-<a class="button primary" href="#curl">Empezar la práctica</a></header>
+<a class="button primary" href="#curl">Empezar la práctica</a>
+<a class="button" href="#john-the-ripper">Viernes: John the Ripper</a></header>
 <article id="curl">
 <section id="get"><h2>1. Ver una página en la terminal</h2>
 <p>Abre la terminal, copia esta línea y pulsa Enter.</p>
@@ -55,7 +56,18 @@ section{scroll-margin-top:1rem}
 <a href="https://curl.se/docs/manpage.html">Consultar el manual oficial de curl</a>
 {% for post in site.posts %}{% if post.path contains 'TheHackerLabs-SNAKE' %}<p><a href="{{ post.url | relative_url }}#herramientas-snake">Ver las herramientas del laboratorio Snake</a></p>{% endif %}{% endfor %}
 <a href="#curl">Volver al inicio de la guía</a></section>
-</article></main>{% include site-footer.html %}</div>
+</article>
+<article id="john-the-ripper" aria-labelledby="john-titulo"><section>
+<p class="eyebrow">SecTools · Viernes de herramientas</p>
+<h2 id="john-titulo">John the Ripper: qué revela una auditoría de contraseñas</h2>
+<p>En <strong>Snake (TheHackerLabs)</strong>, un PDF protegido puso a prueba la fortaleza de su contraseña. La lección para quien defiende es que un archivo puede estar cifrado y aun así quedar expuesto si su contraseña es fácil de adivinar.</p>
+<p><strong>¿Qué hace John?</strong> En una auditoría autorizada, compara contraseñas candidatas con datos de verificación. El trabajo puede hacerse sin iniciar sesión en un servidor, por eso el bloqueo de intentos de un sitio no protege una copia del archivo que ya salió de tu control.</p>
+<p><strong>Dos comprobaciones locales, sin archivos de cuentas ni contraseñas:</strong></p>
+<ol><li><code>command -v john</code> comprueba si la terminal encuentra el programa. Si está disponible, muestra su ruta.</li>
+<li><code>john</code> sin argumentos abre la ayuda de tu instalación. Mira la versión y las opciones disponibles; pueden variar entre la versión base y Jumbo.</li></ol>
+<p><strong>Mini-ejercicio:</strong> Imagina que una auditoría autorizada confirma que la clave de un PDF interno era débil. En tu mini-informe, anota qué archivo quedó expuesto, qué copias podrían seguir circulando y cómo verificarías el cambio. Volver a cifrar la copia actual con una contraseña larga y única protege esa versión; las copias antiguas siguen teniendo la clave anterior. Si esa clave también se usaba en una cuenta, cámbiala allí y revisa los accesos. No anotes la contraseña en el informe.</p>
+<p><a href="https://www.openwall.com/john/">John the Ripper · Openwall</a></p>
+</section></article></main>{% include site-footer.html %}</div>
 <script src="{{ '/assets/js/sectools-copy.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/theme.js' | relative_url }}" defer></script>
 </body></html>
