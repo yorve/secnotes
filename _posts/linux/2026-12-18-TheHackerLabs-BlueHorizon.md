@@ -3,7 +3,7 @@ title: "TheHackerLabs: BlueHorizon — Análisis forense Linux"
 description: "Investigación DFIR de BlueHorizon mediante Sysmon, Auditd y Cron: análisis de procesos, indicadores de compromiso, persistencia y reconstrucción temporal."
 date: 2026-12-18
 last_modified_at: 2026-12-18
-img: /assets/img/bluehorizon/banner.webp
+img: /assets/img/BlueHorizon/banner.webp
 tags:
   - TheHackerLabs
   - Linux
@@ -14,7 +14,7 @@ tags:
   - MITRE ATT&CK
 ---
 
-![BlueHorizon — Análisis forense Linux](/secnotes/assets/img/bluehorizon/banner.webp)
+![BlueHorizon — Análisis forense Linux](/secnotes/assets/img/BlueHorizon/banner.webp)
 
 > Laboratorio autorizado de análisis forense. Los comandos históricos se presentan como evidencia, no como instrucciones para ejecutar el agente o contactar los servidores.
 
@@ -29,7 +29,7 @@ Antes de comenzar con la investigación forense, debemos identificar el sistema 
 cat /etc/os-release
 ```
 
-![Identificación de Debian 12 y usuario investigador](/secnotes/assets/img/bluehorizon/evidencia-02.webp)
+![Identificación de Debian 12 y usuario investigador](/secnotes/assets/img/BlueHorizon/evidencia-02.webp)
 
 Seguimos con la identificación del kernel y la identificación del usuario con el que estamos trabajando y sus privilegios.
 
@@ -47,7 +47,7 @@ Esta información nos proporciona el contexto necesario para localizar las fuent
 
 Ahora que conocemos el sistema operativo, debemos descubrir dónde se almacenan los registros de actividad (logs)
 
-![Inventario de registros en /var/log](/secnotes/assets/img/bluehorizon/evidencia-04.webp)
+![Inventario de registros en /var/log](/secnotes/assets/img/BlueHorizon/evidencia-04.webp)
 
 ```bash
 ls -lah /var/log/
@@ -65,7 +65,7 @@ El objetivo de esta etapa es detectar cuentas o accesos que puedan estar relacio
 cat /etc/passwd
 ```
 
-![Cuentas locales relevantes y directorios personales](/secnotes/assets/img/bluehorizon/evidencia-05.webp)
+![Cuentas locales relevantes y directorios personales](/secnotes/assets/img/BlueHorizon/evidencia-05.webp)
 
 ```bash
 ls -lah /home/
@@ -75,7 +75,7 @@ ls -lah /home/
 lastlog
 ```
 
-![Últimos accesos y arranques históricos](/secnotes/assets/img/bluehorizon/evidencia-07.webp)
+![Últimos accesos y arranques históricos](/secnotes/assets/img/BlueHorizon/evidencia-07.webp)
 
 La existencia de una cuenta desconocida no constituye por sí sola evidencia de actividad maliciosa, por lo que será necesario correlacionarla con otras fuentes de información.
 
@@ -104,7 +104,7 @@ El siguiente paso será descubrir que herramientas estaban registrando las activ
 systemctl --type=service --state=running
 ```
 
-![Servicios activos](/secnotes/assets/img/bluehorizon/evidencia-09.webp)
+![Servicios activos](/secnotes/assets/img/BlueHorizon/evidencia-09.webp)
 
 Debemos prestar atención a dos servicios:
 
@@ -117,7 +117,7 @@ Comprobamos el estado de `sysmon`
 systemctl status sysmon
 ```
 
-![Estado y configuración de Sysmon](/secnotes/assets/img/bluehorizon/evidencia-10.webp)
+![Estado y configuración de Sysmon](/secnotes/assets/img/BlueHorizon/evidencia-10.webp)
 
 y el mismo proceso para `auditd`
 
@@ -135,7 +135,7 @@ journalctl -t sysmon | head -n 5
 head -n 5 /var/log/audit/audit.log
 ```
 
-![Registros de Auditd e inventario de eventos Sysmon](/secnotes/assets/img/bluehorizon/evidencia-12.webp)
+![Registros de Auditd e inventario de eventos Sysmon](/secnotes/assets/img/BlueHorizon/evidencia-12.webp)
 
 No pudimos consultar `/opt/sysmon/config.xml` por restricciones de permisos. Continuamos utilizando los registros disponibles, sin modificar permisos ni configuraciones.
 
@@ -165,7 +165,7 @@ Nuestro objetivo es comprobar qué información ha recopilado sysmon
 journalctl -t sysmon | less
 ```
 
-![Primeros registros históricos de Sysmon](/secnotes/assets/img/bluehorizon/evidencia-14.webp)
+![Primeros registros históricos de Sysmon](/secnotes/assets/img/BlueHorizon/evidencia-14.webp)
 
 Aquí tenemos una salida llena de información que puede ser confusa, solo debemos observar que dentro de los registros encontraremos campos como: `<EventID>1</EventID>`. El *EventID* es solo un identificador numérico que nos indica qué tipo de actividad se registró:
 
@@ -200,7 +200,7 @@ Contabilizamos los tipos de eventos registrados:
 logs | grep -oE '<EventID>[0-9]+</EventID>' | sort | uniq -c
 ```
 
-![Conteo histórico de eventos Sysmon](/secnotes/assets/img/bluehorizon/conteo.webp)
+![Conteo histórico de eventos Sysmon](/secnotes/assets/img/BlueHorizon/conteo.webp)
 
 En la primera consulta encontramos 779 eventos de creación de procesos (ID 1), 1309 de finalización (ID 5), 8 de estado (ID 4) y 8 de configuración (ID 16). No observamos eventos de red (ID 3); las cantidades pueden aumentar durante la investigación.
 
@@ -219,7 +219,7 @@ logs | grep '<EventID>1</EventID>' | head -n 1 | xml
 ```
 
 Inicialmente seleccionamos un solo evento para comprender su estructura y familiarizarnos con los campos disponibles.
-![Evento individual de creación de proceso](/secnotes/assets/img/bluehorizon/evidencia-16.webp)
+![Evento individual de creación de proceso](/secnotes/assets/img/BlueHorizon/evidencia-16.webp)
 
 ### Extracción de los comandos ejecutados
 
@@ -227,7 +227,7 @@ Inicialmente seleccionamos un solo evento para comprender su estructura y famili
 logs | grep '<EventID>1</EventID>' | xml | grep 'Name="CommandLine"' | less
 ```
 
-![Extracción del campo CommandLine](/secnotes/assets/img/bluehorizon/evidencia-17.webp)
+![Extracción del campo CommandLine](/secnotes/assets/img/BlueHorizon/evidencia-17.webp)
 
 Mediante este procedimiento conseguimos reducir considerablemente la información presentada en pantalla, visualizando únicamente los comandos registrados durante la creación de procesos.
 
@@ -243,7 +243,7 @@ Anteriormente utilizamos `CommandLine` para buscar información. Ahora realizare
 logs | grep '<EventID>1</EventID>' | xml | grep '^<Data Name="Image">' | sort -u | less
 ```
 
-![Inventario de ejecutables: update-agent](/secnotes/assets/img/bluehorizon/evidencia-19.webp)
+![Inventario de ejecutables: update-agent](/secnotes/assets/img/BlueHorizon/evidencia-19.webp)
 
 `^`: Nos indica que la coincidencia debe encontrarse al principio de la línea.
 `sort -u`: ordena los resultados y elimina los duplicados.
@@ -262,8 +262,8 @@ Esta salida nos mostrará los eventos que contienen alguna referencia a `update-
 - `ParentImage`: qué programa lo originó.
 - `CurrentDirectory`: desde qué directorio se ejecutó.
 
-![Evento 631: copia del agente](/secnotes/assets/img/bluehorizon/evidencia-20.webp)
-![Evento 842: búsqueda del agente](/secnotes/assets/img/bluehorizon/evidencia-21.webp)
+![Evento 631: copia del agente](/secnotes/assets/img/BlueHorizon/evidencia-20.webp)
+![Evento 842: búsqueda del agente](/secnotes/assets/img/BlueHorizon/evidencia-21.webp)
 
 ### Investigación del ejecutable
 
@@ -322,7 +322,7 @@ Este comando selecciona los eventos cuyo ejecutable está ubicado dentro del dir
 |`grep update-agent`|Cualquier evento que mencione al agente.|
 |`grep 'Name="Image">/home/alpha/'`|Eventos cuyo ejecutable pertenece a esa ruta.|
 
-![Evento 639: ejecución del agente](/secnotes/assets/img/bluehorizon/evidencia-22.webp)
+![Evento 639: ejecución del agente](/secnotes/assets/img/BlueHorizon/evidencia-22.webp)
 
 ### Confirmación de la ejecución del agente malicioso
 
@@ -393,7 +393,7 @@ Con este filtro encontramos anteriormente el evento 646.
 |`ParentProcessId`|770|
 |`User`|alpha|
 |`ParentImage`|update-agent|
-![Evento 646: actividad antiforense](/secnotes/assets/img/bluehorizon/antiforense.webp)
+![Evento 646: actividad antiforense](/secnotes/assets/img/BlueHorizon/antiforense.webp)
 
 ### Identificación de técnicas antiforenses
 
@@ -411,7 +411,7 @@ Encontramos el evento **671**, que registra un comando destinado a obtener los n
 logs | grep /etc/passwd | xml | less
 ```
 
-![Evento 671: enumeración de usuarios](/secnotes/assets/img/bluehorizon/evidencia-23.webp)
+![Evento 671: enumeración de usuarios](/secnotes/assets/img/BlueHorizon/evidencia-23.webp)
 #### Interpretación de la evidencia
 
 |Campo|Valor encontrado|
@@ -458,7 +458,7 @@ Así podremos descubrir otros comandos que no encontramos mediante el campo `Par
 
 **Concepto aprendido:** cuando una fuente de evidencia presenta información incompleta, debemos cambiar nuestra estrategia de búsqueda y correlacionar otros campos disponibles.
 
-![Evento 646: proceso hijo del agente](/secnotes/assets/img/bluehorizon/evidencia-24.webp)
+![Evento 646: proceso hijo del agente](/secnotes/assets/img/BlueHorizon/evidencia-24.webp)
 
 ### Correlación de eventos mediante el PID
 
@@ -484,7 +484,7 @@ Hasta ahora hemos utilizado tres formas diferentes de investigar un proceso:
 | `ParentImage`     | Identificar los procesos que generó.                          |
 | `ParentProcessId` | Buscar relaciones cuando falta información del proceso padre. |
 
-![Correlación de actividades de reconocimiento](/secnotes/assets/img/bluehorizon/evidencia-25.webp)
+![Correlación de actividades de reconocimiento](/secnotes/assets/img/BlueHorizon/evidencia-25.webp)
 
 ### Identificación de actividades de reconocimiento
 
@@ -569,9 +569,9 @@ argc=4 a0="cut" a1="-d:" a2="-f1" a3="/etc/passwd"
 |`a2="-f1"`|Extracción del primer campo.|
 |`a3="/etc/passwd"`|Archivo consultado.|
 
-![Evento 674: ejecución de cut](/secnotes/assets/img/bluehorizon/cut.webp)
+![Evento 674: ejecución de cut](/secnotes/assets/img/BlueHorizon/cut.webp)
 
-![Registros EXECVE de Auditd](/secnotes/assets/img/bluehorizon/auditd.webp)
+![Registros EXECVE de Auditd](/secnotes/assets/img/BlueHorizon/auditd.webp)
 
 **Concepto aprendido: corroboración de evidencias.**
 
@@ -595,7 +595,7 @@ Utilizaremos el alias `logs` para buscar ejecuciones de `wget`.
 logs | grep 'Name="Image">/usr/bin/wget</Data>' | xml | less
 ```
 
-![Evento 568: solicitud de descarga](/secnotes/assets/img/bluehorizon/evidencia-26.webp)
+![Evento 568: solicitud de descarga](/secnotes/assets/img/BlueHorizon/evidencia-26.webp)
 Buscamos directamente el campo `Image` para evitar encontrar comandos que simplemente mencionen la palabra `wget`.
 
 Debemos prestar atención a:
@@ -657,7 +657,7 @@ No necesitamos descargar ni ejecutar ningún archivo.
 
 A las 18:12:39.254 UTC, Sysmon registró el comando histórico `tar tf herramienta-util-v2.tar.gz`. El parámetro `t` lista el contenido del paquete y `f` especifica el archivo. Esta operación no demuestra una extracción.
 
-![Inspección del archivo comprimido](/secnotes/assets/img/bluehorizon/evidencia-27.webp)
+![Inspección del archivo comprimido](/secnotes/assets/img/BlueHorizon/evidencia-27.webp)
 
 ### Extracción del archivo comprimido
 
@@ -669,7 +669,7 @@ En el campo `CommandLine` aparece:
 tar -xzf herramienta-util-v2.tar.gz
 ```
 
-![Extracción del archivo comprimido](/secnotes/assets/img/bluehorizon/evidencia-28.webp)
+![Extracción del archivo comprimido](/secnotes/assets/img/BlueHorizon/evidencia-28.webp)
 
 #### Interpretación del comando
 
@@ -705,7 +705,7 @@ Buscaremos referencias a posibles scripts de instalación dentro de los registro
 logs | xml | grep 'Name="CommandLine"' | grep -i install | less
 ```
 
-![Referencias al instalador](/secnotes/assets/img/bluehorizon/evidencia-29.webp)
+![Referencias al instalador](/secnotes/assets/img/BlueHorizon/evidencia-29.webp)
 
 Encontramos referencias a un archivo llamado `Install.sh`, que posiblemente está relacionado con la instalación del agente malicioso.
 
@@ -733,7 +733,7 @@ logs | grep 'Name="CommandLine">/bin/bash ./Install.sh</Data>' | xml | less
 
 Necesitamos conocer la hora exacta, el usuario y el proceso padre para relacionar esta ejecución con la instalación del agente.
 
-![Ejecución de Install.sh](/secnotes/assets/img/bluehorizon/evidencia-30.webp)
+![Ejecución de Install.sh](/secnotes/assets/img/BlueHorizon/evidencia-30.webp)
 
 ### Confirmación de la ejecución del instalador
 
@@ -778,7 +778,7 @@ logs | grep 'Name="ParentProcessId">764</Data>' | xml | grep -E 'UtcTime|Command
 - Ejecución de programas.
 
 - Posibles mecanismos de persistencia.
-![Procesos generados por el instalador](/secnotes/assets/img/bluehorizon/evidencia-31.webp)
+![Procesos generados por el instalador](/secnotes/assets/img/BlueHorizon/evidencia-31.webp)
 
 ### Reconstrucción de las acciones del instalador
 
@@ -811,7 +811,7 @@ logs | grep 'Name="Image">/usr/bin/crontab</Data>' | xml | less
 
 Buscaremos el usuario responsable, los horarios y el contexto de ejecución.
 
-![Consulta de crontab por root](/secnotes/assets/img/bluehorizon/evidencia-32.webp)
+![Consulta de crontab por root](/secnotes/assets/img/BlueHorizon/evidencia-32.webp)
 
 ### Confirmación mediante los registros de Cron
 
@@ -831,7 +831,7 @@ Buscaremos especialmente los siguientes indicadores:
 |`CMD`|Ejecución de una tarea programada.|
 |`update-agent`|Referencia al agente malicioso.|
 
-![Lanzamientos del agente mediante Cron](/secnotes/assets/img/bluehorizon/evidencia-33.webp)
+![Lanzamientos del agente mediante Cron](/secnotes/assets/img/BlueHorizon/evidencia-33.webp)
 
 ### Confirmación de persistencia mediante Cron
 
