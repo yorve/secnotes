@@ -13,50 +13,40 @@ image: /assets/img/secnotes-social.png
   {% feed_meta %}
   {% include google-analytics.html %}
   <link rel="icon" href="{{ '/favicon.ico' | relative_url }}">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-  <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/css/site-improvements.css' | relative_url }}">
-<link rel="stylesheet" href="{{ '/assets/css/sections.css' | relative_url }}">
-</head>
-<body>
-<a class="skip-link" href="#main">Saltar al contenido</a>
-<div class="container">
-  {% include nav.html %}
-  <main id="main">
-    <header class="hero">
-      <span class="eyebrow">SecNotes / Aprender · Practicar · Documentar</span>
-      <h1>Ciberseguridad desde el laboratorio.</h1>
-      <p>Writeups de pentesting, laboratorios y análisis defensivo en español. Explora cómo funciona cada técnica y aprende a reconocerla y mitigarla.</p>
-      <a class="button primary" href="{{ '/empieza-aqui/' | relative_url }}">Empieza aquí →</a>
-      <a class="button" href="#catalog-title">Explorar artículos</a>
-    </header>
-    <h2>Esta semana en SecNotes</h2>
+<style>
+*{box-sizing:border-box}body{--paper:#f7f4eb;--ink:#112f36;--sea:#006661;--rust:#a43e22;--line:#b3b8ad;margin:auto;width:min(90%,1180px);background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,sans-serif}[data-theme="dark"] body{--paper:#10232a;--ink:#f6f1e4;--sea:#80dfca;--rust:#ffab86;--line:#536b71}a,button{color:inherit;text-decoration:none}button{background:none;font:inherit;cursor:pointer;border:1px solid var(--line);padding:8px 13px}a:hover{text-decoration:underline;text-underline-offset:5px}a:focus-visible,button:focus-visible{outline:3px solid var(--rust);outline-offset:4px}.skip{position:absolute;top:-100px}.skip:focus{top:4px;background:var(--paper)}header,nav,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}header{padding:22px 0;border-bottom:4px double}nav,button,footer,.bar{font-size:15px;font-weight:600}.logo,h1,h2,h3{font-family:Georgia,serif;letter-spacing:-.045em;line-height:1.04;margin:0}.logo{font-size:clamp(40px,5vw,68px);font-weight:bold;letter-spacing:-.07em}.logo i,.action{color:var(--sea)}.bar{padding:12px 0}.feature{display:grid;grid-template-columns: .93fr 1.07fr;align-items:center;gap:4%;padding:32px 0 42px;border-bottom:2px solid}.feature img{display:block;width:100%}small{font: bold 13px/1.5 monospace;letter-spacing:.08em;color:var(--rust);text-transform:uppercase}h1{font-size:clamp(44px,5.1vw,74px);margin:17px 0}p{margin:15px 0 22px;max-width:49ch}.action{display:inline-block;font-weight:700;border-bottom:2px solid;padding-bottom:4px}.action:hover{text-decoration:none;color:var(--rust)}h2{font-size:36px;margin:28px 0 22px}.cols{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:42px}.cols article{padding:0 26px;border-left:1px solid var(--line)}.cols article:first-child{padding-left:0;border:0}.cols article:last-child{padding-right:0}h3{font-size:clamp(27px,2.5vw,35px);margin:12px 0}.cols p{font-size:16px;margin-bottom:0}.cols article:nth-child(2) small{color:var(--sea)}.cols article:last-child small{color:inherit}aside,footer{border-top:1px solid var(--line);padding:20px 0}aside a{display:inline-block;margin:5px 22px 5px 0;text-decoration:underline;text-underline-offset:4px}footer{border-top:2px solid;margin-bottom:20px}code{font-size:.95em}[data-theme="dark"] .feature img{filter:brightness(.9)}
+@media(max-width:930px){header{gap:14px}nav{order:3;width:100%;gap:12px}.feature{grid-template-columns:1fr 1fr}h1{font-size:40px}.cols article{padding:0 16px}}
+@media(max-width:740px){.feature,.cols{display:block}.feature{padding:16px 0 26px}.feature img{margin-top:24px}.cols article,.cols article:first-child{border:0;border-top:1px solid var(--line);padding:20px 0}.bar{font-size:14px;gap:6px}.cols{margin-bottom:5px}header{padding:16px 0}nav{font-size:14px;gap:11px}nav a{padding:5px 0}h2{font-size:31px}footer{gap:12px}.bar span{width:100%}h1{font-size:clamp(36px,10.8vw,52px)}}
+nav a:first-child{color:var(--sea)}nav a:nth-child(2){color:var(--rust)}nav a:nth-child(3){color:#305595}[data-theme="dark"] nav a:nth-child(3){color:#a8cbff}nav a:last-child{color:#714080}[data-theme="dark"] nav a:last-child{color:#efbaff}.feature img{min-width:0}h1,h3{overflow-wrap:anywhere}
+.feature img{height:auto}
+.filters,.pagination{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin:24px 0}
+.filters label{flex:1 1 210px;min-width:0}
+input,select{display:block;background:var(--paper);color:inherit;border:1px solid var(--line);font:inherit;width:100%;padding:8px}
+.post-card{display:grid;grid-template-columns:minmax(160px,26%) minmax(0,1fr);gap:24px;padding:24px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.post-banner img{width:100%;height:auto;display:block}
+.post-info h3{margin-top:0}.post-info p{max-width:75ch;margin:10px 0}
+.post-tags,.post-meta{font-size:14px}.tag{color:var(--sea);text-decoration:underline;margin-right:14px}
+.pagination{align-items:center;justify-content:center}button:disabled{opacity:.55;cursor:default}
+[hidden]{display:none!important}
+@media(max-width:600px){.post-card{display:block}.post-info h3{margin-top:14px}}
+</style></head>
+<body><a class="skip" href="#main">Saltar al contenido</a>
+<header><a class="logo" href="{{ site.baseurl }}/">Sec<i>Notes</i></a><nav aria-label="Secciones"><a href="{{ site.baseurl }}/articulos/">Laboratorios</a><a href="{{ site.baseurl }}/noticias.html">SecNews</a><a href="{{ site.baseurl }}/sectools/">SecTools</a><a href="{{ site.baseurl }}/secdefend/">SecDefend</a></nav><button id="theme-toggle"><span id="theme-text">Tema</span></button></header>
+<div class="bar"><span>Cuaderno de ciberseguridad de Yonathan Rivera</span><a href="{{ site.baseurl }}/empieza-aqui/">¿Primera visita? Empieza aquí ↗</a></div>
+<main id="main"><article class="feature"><div><small>Laboratorio Linux · BlueHorizon</small><h1>El rastro que dejó un agente en Debian</h1><p>¿Qué se descargó, cuándo se ejecutó y cómo consiguió volver a iniciarse? En este laboratorio crucé los registros de Sysmon, Auditd y Cron para reconstruir la secuencia.</p><a class="action" href="{{ site.baseurl }}/2026/12/18/TheHackerLabs-BlueHorizon.html">Leer mi investigación →</a></div><img src="{{ '/assets/img/BlueHorizon/faro-editorial.svg' | relative_url }}" width="600" height="410" alt="" fetchpriority="high"></article>
+<h2>Esta semana en SecNotes</h2><div class="cols">
+<article><small>SecDefend · Caso 01</small><h3><a href="{{ site.baseurl }}/secdefend/?desde=secnotes">¿Fue realmente Camila?</a></h3><p>Varios intentos fallidos y luego un acceso correcto. Antes de cerrar la alerta, ¿qué le preguntarías a Camila?</p></article>
+<article><small>SecTools · curl</small><h3><a href="{{ site.baseurl }}/sectools/#curl">¿Adónde lleva ese enlace?</a></h3><p>Una respuesta HTTP puede darte la primera pista. Aprende a leer la cabecera <code>Location</code> y a seguir una redirección.</p></article>
 {% assign editions = site.boletines | where_exp: "e", "e.noticias" | sort: "path" | reverse %}
-<div class="sn-grid">
-{% if editions.first %}<article style="--tone:#91d6ff"><small>SecNews · Martes y jueves</small><h3>{{ editions.first.noticias.first.titulo | escape }}</h3><p>{{ editions.first.title | escape }}</p><a href="{{ '/noticias.html' | relative_url }}#{{ editions.first.slug | escape }}">Leer la edición</a></article>{% endif %}
-<article style="--tone:#ffcb85"><small>SecTools · Viernes</small><h3>¿A dónde te lleva ese enlace?</h3><p>Comprueba la respuesta HTTP y sigue una redirección con curl.</p><a href="{{ '/sectools/' | relative_url }}#curl">Probar el comando</a></article>
-<article style="--tone:#78e6d5"><small>SecDefend · Caso 01</small><h3>¿Fue realmente Camila?</h3><p>Investiga una alerta con datos ficticios y redacta tu primer informe.</p><a href="{{ '/secdefend/' | relative_url }}?desde=secnotes">Investigar la alerta</a></article>
-</div>
-<h2>Empieza por aquí</h2>
-<nav class="routes" aria-label="Rutas de aprendizaje">
-      <a class="route" href="{{ '/empieza-aqui/' | relative_url }}"><strong>01 / Primeros pasos</strong><span>Una ruta para abordar los laboratorios y sacar más partido a cada writeup.</span></a>
-      <a class="route" href="{{ '/cheatsheet/' | relative_url }}"><strong>02 / Referencia rápida</strong><span>Comandos de reconocimiento, enumeración y escalada de privilegios.</span></a>
-      <a class="route" href="{{ '/metasploitable2' | relative_url }}"><strong>03 / Aprende a defender</strong><span>La serie de hardening de Metasploitable 2: del fallo a su corrección.</span></a>
-    </nav>
-
-    <section class="topic-section" aria-labelledby="topics-title">
-      <h2 id="topics-title">Encuentra tu próximo tema</h2>
-      <div class="topic-links">
-        <a href="{{ '/temas/pentesting-web/' | relative_url }}">Pentesting web <span>SQLi, enumeración y aplicaciones</span></a>
-        <a href="{{ '/temas/linux/' | relative_url }}">Laboratorios Linux <span>Servicios, permisos y escalada</span></a>
-        <a href="{{ '/temas/windows/' | relative_url }}">Windows y Active Directory <span>Writeups y análisis de eventos</span></a>
-        <a href="{{ '/metasploitable2' | relative_url }}">Hardening y defensa <span>Corrige servicios vulnerables</span></a>
-      </div>
-      <p><a class="archive-link" href="{{ '/articulos/' | relative_url }}">Ver el índice completo de artículos →</a> · <a class="archive-link" href="{{ '/stats/' | relative_url }}">Ver estadísticas del blog →</a></p>
-    </section>
-
-    <section aria-labelledby="catalog-title">
-      <h2 id="catalog-title" tabindex="-1">Explora el conocimiento</h2>
+{% assign edition = editions.first %}
+{% if edition.noticias.first.titulo contains 'Ciberseguridad y privacidad' %}
+<article><small>SecNews · 24 dic 2026</small><h3><a href="{{ site.baseurl }}/noticias.html#{{ edition.slug | escape }}">¿Tus datos están seguros y también son privados?</a></h3><p>Un servicio puede proteger tu contraseña y aun así recopilar más datos de los que esperas. El boletín explora esa diferencia.</p></article>
+{% elsif edition %}
+<article><small>SecNews · Boletín</small><h3><a href="{{ site.baseurl }}/noticias.html#{{ edition.slug | escape }}">{{ edition.noticias.first.titulo | escape }}</a></h3><p>{{ edition.title | escape }}</p></article>
+{% endif %}</div>
+<aside aria-label="Por tema"><a href="{{ site.baseurl }}/articulos/">Todos los laboratorios →</a><a href="{{ site.baseurl }}/temas/linux/">Linux</a><a href="{{ site.baseurl }}/temas/windows/">Windows y AD</a><a href="{{ site.baseurl }}/temas/pentesting-web/">Pentesting web</a><a href="{{ site.baseurl }}/metasploitable2">Hardening</a><a href="{{ site.baseurl }}/cheatsheet/">Comandos de consulta</a><a href="/tags/">Etiquetas</a><a href="/about/">Sobre SecNotes</a><a href="https://github.com/yorve/Auto_Recon">Auto-Recon</a></aside>
+<section aria-labelledby="catalog-title">
+      <h2 id="catalog-title" tabindex="-1">Archivo de laboratorios</h2>
       <p class="catalog-intro">Writeups y guías de laboratorio. Filtra por técnica o sistema para encontrar tu siguiente práctica.</p>
       <aside aria-label="Selección para principiantes"><p><strong>Para principiantes:</strong> <a href="{{ '/secdefend/' | relative_url }}?desde=secnotes">leer tus primeros registros</a> · <a href="{{ '/sectools/' | relative_url }}#curl">practicar curl</a> · <a href="{{ '/secdefend/' | relative_url }}?desde=secnotes#caso-02">verificar un cambio de seguridad</a>.</p></aside>
       <div id="catalog-controls" hidden>
@@ -87,8 +77,7 @@ image: /assets/img/secnotes-social.png
       <nav class="pagination" id="catalog-pagination" aria-label="Páginas del catálogo" hidden><button type="button" id="previous-page">← Anterior</button><span id="page-status" aria-live="polite"></span><button type="button" id="next-page">Siguiente →</button></nav>
     </section>
   </main>
-  <footer>© {{ site.time | date: '%Y' }} SecNotes · <a href="{{ '/noticias.html' | relative_url }}">SecNews</a> · <a href="{{ '/stats/' | relative_url }}">Estadísticas</a> · <a href="{{ '/feed.xml' | relative_url }}">RSS</a></footer>
-</div>
+<footer><span>© {{ site.time | date: "%Y" }} Yonathan Rivera</span><a href="{{ site.baseurl }}/stats/">Estadísticas</a><a href="{{ site.baseurl }}/feed.xml">RSS</a></footer>
 <script src="{{ '/assets/js/catalog.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/theme.js' | relative_url }}" defer></script>
 </body>
