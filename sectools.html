@@ -1,6 +1,6 @@
 ---
 layout: null
-title: SecTools · Guía práctica de curl
+title: SecTools · Práctica interactiva de curl
 description: Aprende a leer una página, consultar su estado, seguir una redirección y guardar el HTML con curl.
 permalink: /sectools/
 ---
@@ -27,15 +27,80 @@ article nav a{padding:4px 0}
 .copy-status{margin-left:.65rem;color:var(--muted)}
 section:target h2{color:var(--accent)}
 section{scroll-margin-top:1rem}
+html.sn-editorial{--bg:#10232a;--title:#f6f1e4;--text:#f6f1e4;--muted:#cedbd7;--accent:#80dfca;--card:#18353c;--border:#587472}
+html.sn-editorial[data-theme=light]{--bg:#f7f4eb;--title:#112f36;--text:#112f36;--muted:#41595c;--accent:#006661;--card:#fffdf7;--border:#80918d}
+#curl{scroll-margin-top:1rem}
+.intro span,.shell .line{font:600 .86rem monospace;letter-spacing:.04em}
+.intro span{color:var(--accent)}
+.intro h1,article h2{font-family:Georgia,serif;letter-spacing:-.035em;color:var(--title)}
+.intro h1{font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.04;margin:.35em 0}
+article h2{font-size:clamp(1.65rem,4vw,2.1rem)}
+article p{font-size:1.06rem}
+#accion{display:block;width:100%;background:var(--card);color:var(--text);font:inherit;padding:.6rem;border:1px solid var(--border);margin:.4rem 0 1rem}
+.shell{background:#09232e;color:#e3f4ef;padding:clamp(14px,3vw,24px);border-top:4px solid #e78358}
+.line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.shell pre{padding:0;background:none;color:inherit;line-height:1.5}
+.shell #orden{color:#8de7cb}
+.shell #salida:empty{display:none}
+#ejecutar,#pregunta button{background:#85e3cd;color:#09232e;font-weight:bold;border:1px solid #1d6b63}
+progress{width:100%;accent-color:var(--accent)}
+fieldset{border:none;padding:0;margin:1rem 0;min-width:0}
+#reto label{display:block;border-bottom:1px solid var(--border);padding:.6rem;cursor:pointer}
+#reto label:has(:checked){background:var(--card);color:var(--accent)}
+#reiniciar{font-size:.94rem}
+article :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+[hidden]{display:none!important}
+@media(max-width:520px){.container{padding:16px}article{margin:1rem auto 3rem}.shell pre{font-size:.9rem}}
 </style></head><body><div class="container">
 {% include nav.html %}
 <main id="main">
-<header class="hero"><span class="eyebrow">SecTools · Herramientas en el laboratorio</span>
-<h1>Primeros pasos con curl</h1>
-<p>Con curl puedes pedir una página desde la terminal. Prueba primero el comando solo y luego añade una opción a la vez.</p>
-<a class="button primary" href="#curl">Empezar la práctica</a>
-<a class="button" href="#john-the-ripper">Viernes: John the Ripper</a></header>
 <article id="curl">
+<header class="intro">
+<span>SecTools · Viernes de herramientas</span>
+<h1>¿Adónde te lleva ese enlace?</h1>
+<p>Alguien te pasa un enlace corto a una guía. Antes de seguirlo, averigua qué destino propone el servidor. Con <code>curl</code> puedes verlo en la terminal.</p>
+<nav aria-label="Guía de curl"><a href="#get">Comandos para tu equipo</a><a href="#reto">Desafío del viernes</a><a href="#john-the-ripper">Otra herramienta · John</a></nav>
+</header>
+<section id="practica" hidden>
+<h2>Prueba curl aquí</h2>
+<p>Elige un comando y ejecútalo. Compara lo que cambia en la respuesta. Esta simulación usa datos ficticios y no abre conexiones.</p>
+<label for="accion">¿Qué quieres consultar?</label>
+<select id="accion">
+<option>El contenido de la respuesta</option>
+<option>Solo las cabeceras (-I)</option>
+<option>La ruta completa (-IL)</option>
+</select>
+<div class="shell">
+<div class="line"><span>Terminal simulada</span><span id="cuenta"></span></div>
+<pre id="orden"></pre>
+<button id="ejecutar" type="button">Ejecutar comando</button>
+<pre id="salida" aria-live="polite"></pre>
+</div>
+<p id="pista" role="status"></p>
+<progress id="avance" aria-label="Avance de la práctica" max="4" value="0"></progress>
+<div class="line"><span id="progreso"></span><button type="button" id="reiniciar">Reiniciar práctica</button></div>
+<small id="guardado">El avance se guarda en este navegador.</small>
+</section>
+<section id="reto" hidden>
+<h2>El desafío del viernes</h2>
+<form id="pregunta">
+<fieldset><legend>El servidor responde con un 301. ¿Qué cabecera consultarías para conocer el destino sin seguir la redirección?</legend>
+<label><input type="radio" name="campo" value="Content-Type" required> Content-Type</label>
+<label><input type="radio" name="campo" value="Location" required> Location</label>
+<label><input type="radio" name="campo" value="Server" required> Server</label>
+<label><input type="radio" name="campo" value="Content-Length" required> Content-Length</label>
+</fieldset>
+<button>Comprobar respuesta</button>
+<p id="respuesta" role="status"></p>
+</form>
+<a href="#practica">Volver a la terminal</a>
+</section>
+<noscript>Activa JavaScript para usar el simulador. Puedes practicar en tu terminal con la guía siguiente.</noscript>
+<section><h2>Ahora, en tu equipo</h2>
+<p>En Linux, macOS o la terminal de Windows, escribe <code>curl --version</code>. Si PowerShell interpreta el nombre como otro comando, usa <code>curl.exe</code>. Si falta, consulta las <a href="https://curl.se/download.html">descargas oficiales</a>.</p>
+<p>Usa los ejemplos de abajo con sitios conocidos. <code>-I</code> también contacta al servidor y <code>-L</code> visita los destinos que indique. Un código 200 no garantiza que el sitio sea seguro.</p>
+<a id="ficha" hidden download="SecTools-curl.txt">Descargar ficha de comandos (.txt)</a>
+</section>
 <section id="get"><h2>1. Ver una página en la terminal</h2>
 <p>Abre la terminal, copia esta línea y pulsa Enter.</p>
 <pre><code>curl https://example.com</code></pre>
@@ -52,6 +117,7 @@ section{scroll-margin-top:1rem}
 <p>Para leer el HTML después, usa <code>-o</code> (o minúscula) seguida del nombre del archivo. Elige otro nombre si ya tienes un archivo llamado <code>ejemplo.html</code>.</p>
 <pre><code>curl -o ejemplo.html https://example.com</code></pre>
 <p><strong>Qué mirar.</strong> Esta vez verás el progreso de la descarga. Abre <code>ejemplo.html</code> en la carpeta donde ejecutaste el comando y busca el mismo título del primer paso.</p></section>
+<section><h2>Si algo falla</h2><p>Si aparece <code>Could not resolve host</code>, revisa la dirección y la conexión. El dominio <code>ejemplo.test</code> solo funciona en esta simulación. Si recibes un 405 con <code>-I</code>, puede que el sitio no admita solicitudes HEAD.</p></section>
 <section><h2>Para recordar</h2><p>Con <code>-I</code> consultas las cabeceras, con <code>-L</code> sigues el enlace y con <code>-o</code> guardas el contenido.</p>
 <a href="https://curl.se/docs/manpage.html">Consultar el manual oficial de curl</a>
 {% for post in site.posts %}{% if post.path contains 'TheHackerLabs-SNAKE' %}<p><a href="{{ post.url | relative_url }}#herramientas-snake">Ver las herramientas del laboratorio Snake</a></p>{% endif %}{% endfor %}
@@ -70,4 +136,72 @@ section{scroll-margin-top:1rem}
 </section></article></main>{% include site-footer.html %}</div>
 <script src="{{ '/assets/js/sectools-copy.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/theme.js' | relative_url }}" defer></script>
+<script>
+(() => {
+  const el = id => document.getElementById(id);
+  const key = 'secnotes.curl.v1';
+  const first = 'HTTP/1.1 301 Moved Permanently\nLocation: https://ejemplo.test/guia\nContent-Type: text/html';
+  const demos = [
+    ['', '<html><body>Moved Permanently</body></html>', 'Ves el cuerpo de la respuesta. Para saber qué destino propone el servidor, prueba con -I.'],
+    ['-I ', first, 'El 301 indica una redirección permanente. Location apunta a /guia. Con -I pediste las cabeceras mediante HEAD y te detuviste aquí.'],
+    ['-IL ', first + '\n\nHTTP/1.1 200 OK\nContent-Type: text/html', 'Con -L, curl siguió la redirección. El segundo bloque muestra que la solicitud a /guia tuvo éxito.']
+  ];
+  const select = el('accion');
+  const quiz = el('pregunta');
+  let done = new Set();
+  function storageError() {
+    el('guardado').textContent = 'El almacenamiento local está bloqueado. El avance podría perderse al cerrar la página.';
+  }
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    if (Array.isArray(saved)) done = new Set(saved.filter(n => [0,1,2,3].includes(n)));
+  } catch { storageError(); }
+  function progress(save = true) {
+    if (save) {
+      try { localStorage.setItem(key, JSON.stringify([...done])); } catch { storageError(); }
+    }
+    el('avance').value = done.size;
+    el('cuenta').textContent = (done.size - Number(done.has(3))) + ' de 3 comandos';
+    el('progreso').textContent = done.size === 4 ? '¡Práctica de curl completada!' : done.size + ' de 4 pasos · ' + (done.has(3) ? 'Desafío superado' : 'Desafío pendiente');
+  }
+  function preview() {
+    el('orden').textContent = '$ curl ' + demos[select.selectedIndex][0] + 'https://ejemplo.test/ir';
+    el('salida').textContent = '';
+    el('pista').textContent = done.has(select.selectedIndex) ? 'Ya probaste este comando. Puedes repetirlo.' : '';
+  }
+  select.onchange = preview;
+  el('ejecutar').onclick = () => {
+    const i = select.selectedIndex;
+    el('salida').textContent = demos[i][1];
+    el('pista').textContent = demos[i][2];
+    done.add(i);
+    progress();
+  };
+  quiz.onsubmit = event => {
+    event.preventDefault();
+    const answer = quiz.elements.campo.value;
+    if (answer === 'Location') {
+      el('respuesta').textContent = '¡Correcto! Location indica el destino. Antes de seguirlo, revisa el dominio y la ruta.';
+      done.add(3);
+      progress();
+    } else {
+      el('respuesta').textContent = ({'Content-Type':'Esa cabecera indica el tipo de contenido.',Server:'Server describe el software del servidor.','Content-Length':'Content-Length indica el tamaño en bytes.'})[answer] + ' Prueba con -I y busca una dirección.';
+    }
+  };
+  quiz.onchange = () => { el('respuesta').textContent = ''; };
+  el('reiniciar').onclick = () => {
+    done.clear();
+    quiz.reset();
+    select.selectedIndex = 0;
+    el('respuesta').textContent = '';
+    progress();
+    preview();
+  };
+  const notes = [...document.querySelectorAll('#curl section pre > code')].map(code => code.closest('section').querySelector('h2').textContent + '\n' + code.textContent);
+  el('ficha').href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(['SecNotes · Viernes de herramientas · curl', ...notes, '-I solicita cabeceras. -L sigue redirecciones. -o escribe un archivo y puede sobrescribirlo. Usa solo destinos conocidos.', 'https://curl.se/docs/manpage.html'].join('\n\n'));
+  preview();
+  progress(false);
+  for (const id of ['practica','reto','ficha']) el(id).hidden = false;
+})();
+</script>
 </body></html>
