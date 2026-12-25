@@ -1,7 +1,7 @@
 ---
 layout: null
-title: SecTools · Práctica interactiva de curl
-description: Aprende a leer una página, consultar su estado, seguir una redirección y guardar el HTML con curl.
+title: SecTools · Herramientas prácticas de ciberseguridad
+description: Aprende a filtrar logs con grep, consultar respuestas HTTP con curl y comprender auditorías de contraseñas con John the Ripper.
 permalink: /sectools/
 ---
 <!doctype html>
@@ -51,15 +51,97 @@ fieldset{border:none;padding:0;margin:1rem 0;min-width:0}
 article :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 [hidden]{display:none!important}
 @media(max-width:520px){.container{padding:16px}article{margin:1rem auto 3rem}.shell pre{font-size:.9rem}}
+
+#grep{scroll-margin-top:1rem}
+#grep-accion{display:block;width:100%;background:var(--card);color:var(--text);font:inherit;padding:.6rem;border:1px solid var(--border);margin:.4rem 0 1rem}
+#grep .grep-primary{background:#85e3cd;color:#09232e;font-weight:bold;border:1px solid #1d6b63}
+#grep-orden{color:#8de7cb}
+#grep-salida:empty{display:none}
+#grep-reto label{display:block;border-bottom:1px solid var(--border);padding:.6rem;cursor:pointer}
+#grep-reto label:has(:checked){background:var(--card);color:var(--accent)}
+#grep summary{cursor:pointer}
+#grep .grep-ejemplo{padding:.6rem 0}
+#grep h3{font-size:1.15rem}
+.intro h2{font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.04;margin:.35em 0}
 </style></head><body><div class="container">
 {% include nav.html %}
 <main id="main">
+<article id="grep" aria-labelledby="grep-titulo">
+<header class="intro">
+<span>SecTools · Viernes de herramientas · <time datetime="2026-12-25">25 de diciembre de 2026</time></span>
+<h1 id="grep-titulo">grep: encuentra la evidencia entre cientos de logs</h1>
+<p>En Linux, <code>grep</code> permite buscar líneas que coinciden con un texto o patrón sin modificar el archivo. En <a href="{{ '/2026/12/18/TheHackerLabs-BlueHorizon.html' | relative_url }}">BlueHorizon</a> lo utilizamos para filtrar registros de Sysmon durante una investigación forense.</p>
+<nav aria-label="Herramientas de SecTools"><a href="#grep-practica">Practicar grep</a><a href="#grep-comandos">Comandos para tu equipo</a><a href="#curl">Practicar curl</a><a href="#john-the-ripper">John the Ripper</a></nav>
+</header>
+<section id="grep-practica">
+<h2>Tu escenario de investigación</h2>
+<p>Estos siete registros son ficticios. Investiga los accesos y separa las alertas del sistema de los eventos de autenticación.</p>
+<details open><summary>Ver el archivo de registros</summary><pre id="grep-registros">09:12 sshd Accepted password user=Bruno origen=B
+09:13 sshd Failed password user=Camila origen=A
+09:14 system WARNING low disk space
+09:15 sshd Failed password user=Camila origen=A
+09:16 sshd Failed password user=Camila origen=A
+09:17 sshd Accepted password user=Camila origen=A
+09:18 system INFO disk check completed</pre></details>
+<div id="grep-simulador" hidden>
+<p>Elige un comando y ejecútalo. La terminal es una simulación local; no abre conexiones ni ejecuta comandos reales.</p>
+<label for="grep-accion">¿Qué quieres investigar?</label>
+<select id="grep-accion"><option value="0">Identifica los intentos fallidos</option><option value="1">Busca advertencias sin importar mayúsculas</option><option value="2">Cuenta los intentos fallidos</option><option value="3">Reconstruye los accesos</option><option value="4">Revisa el contexto de un evento</option></select>
+<div class="shell">
+<div class="line"><span>Terminal simulada</span><span id="grep-cuenta"></span></div>
+<pre id="grep-orden"></pre>
+<button class="copy-example grep-primary" id="grep-ejecutar" type="button">Ejecutar comando</button>
+<pre id="grep-salida" aria-live="polite"></pre>
+</div>
+<p id="grep-pista" role="status"></p>
+<progress id="grep-avance" aria-label="Avance de la práctica de grep" max="6" value="0"></progress>
+<div class="line"><span id="grep-progreso" role="status"></span><button class="copy-example" type="button" id="grep-reiniciar">Reiniciar práctica</button></div>
+<small id="grep-guardado">El avance se guarda en este navegador; no se envían tus respuestas.</small>
+</div>
+<noscript>Activa JavaScript para usar la terminal simulada. Puedes seguir los comandos con el archivo ficticio de arriba.</noscript>
+</section>
+<section id="grep-reto"><h2>Desafío del viernes</h2>
+<p>¿Qué evidencia te hace sospechar del acceso de Camila? ¿Puedes confirmar que su cuenta fue comprometida?</p>
+<form id="grep-pregunta" hidden>
+<fieldset><legend>Elige la conclusión que está respaldada por los registros.</legend>
+<label><input type="radio" name="grep-decision" value="compromiso" required> La cuenta fue comprometida con certeza.</label>
+<label><input type="radio" name="grep-decision" value="normal" required> El acceso exitoso demuestra que todo fue normal.</label>
+<label><input type="radio" name="grep-decision" value="investigar" required> Tres fallos seguidos de un acceso exitoso desde el mismo origen justifican investigar.</label>
+</fieldset>
+<button class="copy-example grep-primary" type="submit">Comprobar respuesta</button>
+<p id="grep-respuesta" role="status"></p>
+</form>
+<details id="grep-solucion"><summary>Ver respuesta explicada</summary><p>Hubo tres intentos fallidos y uno exitoso desde el mismo origen. Es motivo para investigar, no prueba de compromiso. Verifica si Camila reconoce la actividad y revisa otros registros de sesión.</p></details>
+</section>
+<section id="grep-comandos"><h2>Practica en tu equipo</h2>
+<p>Guarda los siete registros ficticios como <code>auth-demo.log</code> y abre la terminal en esa carpeta. Puedes descargar el archivo y la ficha de comandos.</p>
+<p><a id="grep-datos" hidden download="auth-demo.log">Descargar registros (.log)</a> <span id="grep-separador" hidden>·</span> <a id="grep-ficha" hidden download="SecTools-grep.txt">Descargar ficha (.txt)</a></p>
+<div class="grep-ejemplo"><h3>1. Identifica los intentos fallidos</h3>
+<pre><code>grep -n 'Failed password' auth-demo.log</code></pre>
+<p><strong>Qué mirar.</strong> Encontrarás las líneas 2, 4 y 5. Con -n puedes volver a la línea original para revisar la evidencia.</p></div>
+<div class="grep-ejemplo"><h3>2. Busca advertencias sin importar mayúsculas</h3>
+<pre><code>grep -i 'warning' auth-demo.log</code></pre>
+<p><strong>Qué mirar.</strong> Aparece la advertencia de espacio en disco. -i encuentra tanto warning como WARNING.</p></div>
+<div class="grep-ejemplo"><h3>3. Cuenta los intentos fallidos</h3>
+<pre><code>grep -c 'Failed password' auth-demo.log</code></pre>
+<p><strong>Qué mirar.</strong> Resultado: 3. Cuenta líneas coincidentes, no usuarios únicos.</p></div>
+<div class="grep-ejemplo"><h3>4. Reconstruye los accesos</h3>
+<pre><code>grep -nE 'Failed password|Accepted password' auth-demo.log</code></pre>
+<p><strong>Qué mirar.</strong> Verás cinco registros de autenticación: tres fallidos y dos exitosos. -E permite buscar cualquiera de los dos patrones; observa el usuario, origen y hora.</p></div>
+<div class="grep-ejemplo"><h3>5. Revisa el contexto de un evento</h3>
+<pre><code>grep -n -C 1 '09:17' auth-demo.log</code></pre>
+<p><strong>Qué mirar.</strong> Aparecen las líneas 5, 6 y 7: el evento de las 09:17 y una línea antes y después. Así reduces el riesgo de interpretar un registro aislado.</p></div>
+</section>
+<section><h2>Para recordar</h2>
+<p>Trabaja con registros ficticios o autorizados y conserva el archivo original. grep filtra texto; no valida la autenticidad ni ordena cronológicamente los eventos.</p>
+<p><a href="https://www.gnu.org/s/grep/manual/grep.pdf">Manual oficial de GNU grep</a> · <a href="{{ '/secdefend/' | relative_url }}">Investigar una alerta en SecDefend</a></p><a href="#grep">Volver al inicio de grep</a>
+</section></article>
 <article id="curl">
 <header class="intro">
 <span>SecTools · Viernes de herramientas</span>
-<h1>¿Adónde te lleva ese enlace?</h1>
+<h2>¿Adónde te lleva ese enlace?</h2>
 <p>Alguien te pasa un enlace corto a una guía. Antes de seguirlo, averigua qué destino propone el servidor. Con <code>curl</code> puedes verlo en la terminal.</p>
-<nav aria-label="Guía de curl"><a href="#get">Comandos para tu equipo</a><a href="#reto">Desafío del viernes</a><a href="#john-the-ripper">Otra herramienta · John</a></nav>
+<nav aria-label="Guía de curl"><a href="#get">Comandos para tu equipo</a><a href="#reto">Desafío del viernes</a><a href="#john-the-ripper">Otra herramienta · John</a><a href="#grep">Nueva guía · grep</a></nav>
 </header>
 <section id="practica" hidden>
 <h2>Prueba curl aquí</h2>
@@ -202,6 +284,81 @@ article :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
   preview();
   progress(false);
   for (const id of ['practica','reto','ficha']) el(id).hidden = false;
+})();
+</script>
+
+<script>
+(() => {
+  const el = id => document.getElementById('grep-' + id);
+  const key = 'secnotes.grep.v1';
+  const demos = [{"title":"Identifica los intentos fallidos","cmd":"grep -n 'Failed password' auth-demo.log","output":"2:09:13 sshd Failed password user=Camila origen=A\n4:09:15 sshd Failed password user=Camila origen=A\n5:09:16 sshd Failed password user=Camila origen=A","why":"Encontrarás las líneas 2, 4 y 5. Con -n puedes volver a la línea original para revisar la evidencia."},{"title":"Busca advertencias sin importar mayúsculas","cmd":"grep -i 'warning' auth-demo.log","output":"09:14 system WARNING low disk space","why":"Aparece la advertencia de espacio en disco. -i encuentra tanto warning como WARNING."},{"title":"Cuenta los intentos fallidos","cmd":"grep -c 'Failed password' auth-demo.log","output":"3","why":"Resultado: 3. Cuenta líneas coincidentes, no usuarios únicos."},{"title":"Reconstruye los accesos","cmd":"grep -nE 'Failed password|Accepted password' auth-demo.log","output":"1:09:12 sshd Accepted password user=Bruno origen=B\n2:09:13 sshd Failed password user=Camila origen=A\n4:09:15 sshd Failed password user=Camila origen=A\n5:09:16 sshd Failed password user=Camila origen=A\n6:09:17 sshd Accepted password user=Camila origen=A","why":"Verás cinco registros de autenticación: tres fallidos y dos exitosos. -E permite buscar cualquiera de los dos patrones; observa el usuario, origen y hora."},{"title":"Revisa el contexto de un evento","cmd":"grep -n -C 1 '09:17' auth-demo.log","output":"5-09:16 sshd Failed password user=Camila origen=A\n6:09:17 sshd Accepted password user=Camila origen=A\n7-09:18 system INFO disk check completed","why":"Aparecen las líneas 5, 6 y 7: el evento de las 09:17 y una línea antes y después. Así reduces el riesgo de interpretar un registro aislado."}];
+  const solution = "Hubo tres intentos fallidos y uno exitoso desde el mismo origen. Es motivo para investigar, no prueba de compromiso. Verifica si Camila reconoce la actividad y revisa otros registros de sesión.";
+  const select = el('accion'), quiz = el('pregunta');
+  let done = new Set();
+  const storageError = () => { el('guardado').textContent = 'El almacenamiento local está bloqueado. El avance podría perderse al cerrar la página.'; };
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    if (Array.isArray(saved)) done = new Set(saved.filter(n => Number.isInteger(n) && n >= 0 && n <= 5));
+  } catch { storageError(); }
+  function progress(save = true) {
+    if (save) { try { localStorage.setItem(key, JSON.stringify([...done])); } catch { storageError(); } }
+    el('avance').value = done.size;
+    el('cuenta').textContent = (done.size - Number(done.has(5))) + ' de 5 comandos';
+    el('progreso').textContent = done.size === 6 ? '¡Práctica de grep completada!' : done.size + ' de 6 pasos · ' + (done.has(5) ? 'Desafío superado' : 'Desafío pendiente');
+  }
+  function preview() {
+    const n = Number(select.value);
+    el('orden').textContent = '$ ' + demos[n].cmd;
+    el('salida').textContent = '';
+    el('pista').textContent = done.has(n) ? 'Ya probaste este comando. Puedes repetirlo.' : '';
+  }
+  select.addEventListener('change', preview);
+  el('ejecutar').addEventListener('click', () => {
+    const n = Number(select.value);
+    el('salida').textContent = demos[n].output;
+    el('pista').textContent = demos[n].why;
+    done.add(n);
+    progress();
+  });
+  quiz.addEventListener('submit', event => {
+    event.preventDefault();
+    const value = quiz.elements['grep-decision'].value;
+    if (value === 'investigar') {
+      el('respuesta').textContent = '¡Correcto! ' + solution;
+      done.add(5);
+      progress();
+    } else {
+      el('respuesta').textContent = 'Revisa la secuencia de accesos: los registros no identifican con certeza a la persona que intentó ingresar.';
+    }
+  });
+  quiz.addEventListener('change', () => { el('respuesta').textContent = ''; });
+  el('reiniciar').addEventListener('click', () => {
+    done.clear(); quiz.reset(); select.selectedIndex = 0;
+    el('respuesta').textContent = ''; el('solucion').open = false;
+    preview(); progress();
+  });
+  const file = el('registros').textContent.trim() + '\n';
+  el('datos').href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(file);
+  el('ficha').href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(['SecTools · grep', ...demos.map((d,i) => (i+1) + '. ' + d.title + '\n' + d.cmd + '\n' + d.why), 'https://www.gnu.org/s/grep/manual/grep.pdf'].join('\n\n'));
+  document.querySelectorAll('#grep .grep-ejemplo pre > code').forEach((code, i) => {
+    const button = document.createElement('button'), status = document.createElement('span');
+    button.type = 'button'; button.className = 'copy-example'; button.textContent = 'Copiar comando';
+    button.setAttribute('aria-label', 'Copiar comando de grep ' + (i + 1));
+    status.className = 'copy-status'; status.setAttribute('role', 'status');
+    code.parentElement.after(button, status);
+    button.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(code.textContent.trim()); status.textContent = 'Comando copiado.'; }
+      catch {
+        const selection = window.getSelection();
+        if (!selection) { status.textContent = 'Selecciona el comando para copiarlo.'; return; }
+        const range = document.createRange(); range.selectNodeContents(code);
+        selection.removeAllRanges(); selection.addRange(range);
+        status.textContent = 'Comando seleccionado. Usa la opción Copiar de tu dispositivo.';
+      }
+    });
+  });
+  preview(); progress(false);
+  for (const id of ['simulador','pregunta','datos','ficha','separador']) el(id).hidden = false;
 })();
 </script>
 </body></html>
