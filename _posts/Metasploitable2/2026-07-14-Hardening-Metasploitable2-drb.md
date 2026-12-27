@@ -3,7 +3,7 @@ layout: metasploitable2-post
 title: "Hardening de drb en Metasploitable 2: Guía y Mitigaciones"
 date: 2026-07-14 09:35:00 -0400  # 
 img: /assets/img/metasploitable2/banner.png
-tags: [Metasploitable 2, drb, Ruby, RCE]
+tags: [Metasploitable 2, drb, Ruby, RCE, Hardening]
 description: "En el puerto 8787 nos encontramos con el servicio drb (Distributed Ruby), este es un sistema de comunicación remota que permite a múltiples programas escri..."
 ---
 

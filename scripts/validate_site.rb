@@ -34,6 +34,8 @@ core_urls = [
   '/',
   '/articulos/',
   '/noticias.html',
+  '/secdefend/',
+  '/sectools/',
   '/stats/',
   '/tags/',
   '/empieza-aqui/',
@@ -54,6 +56,26 @@ core_urls.each do |url|
   abort "Placeholder GA ID found on #{url}" if doc.to_html.include?('G-XXXXXXXXXX')
   doc.css('script[type="application/ld+json"]').each { |script| JSON.parse(script.text) }
   check_local_images(doc, root, url)
+end
+
+# Keep tag links unambiguous and the complete defensive catalog discoverable.
+tags_doc = page_at(root, base + '/tags/')
+tag_ids = tags_doc.css('[id^="tag-"]').map { |node| node['id'] }
+abort 'Duplicate tag anchors' unless tag_ids.uniq == tag_ids
+%w[tag-c tag-c-plus-plus tag-docker tag-hardening].each do |id|
+  abort "Missing tag anchor: #{id}" unless tag_ids.include?(id)
+end
+home_doc = page_at(root, base + '/')
+hardening_cards = home_doc.css('.post-card').select { |card| JSON.parse(card['data-tags']).map(&:downcase).include?('metasploitable 2') }
+abort 'Missing Hardening tag in catalog' unless hardening_cards.all? { |card| JSON.parse(card['data-tags']).map(&:downcase).include?('hardening') }
+abort 'Missing Hardening guides' unless hardening_cards.length >= 22
+{
+  '/sectools/' => %w[grep curl john-the-ripper redirect],
+  '/secdefend/' => %w[sd-case caso-02 comentarios-caso-02],
+  '/empieza-aqui/' => %w[ruta-defensiva]
+}.each do |url, ids|
+  doc = page_at(root, base + url)
+  ids.each { |id| abort "Missing fragment #{url}##{id}" unless doc.at_css("##{id}") }
 end
 
 # Validate SecNews boletines source files

@@ -196,7 +196,7 @@ El gráfico cuenta artículos con etiquetas de plataforma reconocidas. Un artíc
     {% assign pcount = parts[1] | plus: 0 %}
     {% if pcount > 0 %}
     <div class="bar-row">
-      <div class="bar-head"><span><a href="{{ '/tags/' | relative_url }}#tag-{{ pname | downcase | slugify }}">{{ pname }}</a></span><span>{{ pcount }}</span></div>
+      <div class="bar-head"><span><a href="{{ '/tags/' | relative_url }}#tag-{% assign tag_key = pname | downcase %}{% if tag_key == 'c++' %}c-plus-plus{% else %}{{ tag_key | slugify }}{% endif %}">{{ pname }}</a></span><span>{{ pcount }}</span></div>
       <div class="bar-track"><div class="bar-fill" style="width: {{ pcount | times: 100 | divided_by: total }}%"></div></div>
     </div>
     {% endif %}
@@ -221,6 +221,6 @@ El gráfico cuenta artículos con etiquetas de plataforma reconocidas. Un artíc
 
 <div class="top-tags">
   {% for g in tag_groups limit: 12 %}
-  <a class="top-tag" href="{{ '/tags/' | relative_url }}#tag-{{ g.name | slugify }}">{{ g.items | first | escape }} <strong>{{ g.size }}</strong></a>
+  <a class="top-tag" href="{{ '/tags/' | relative_url }}#tag-{% assign tag_key = g.name | downcase %}{% if tag_key == 'c++' %}c-plus-plus{% else %}{{ tag_key | slugify }}{% endif %}">{{ g.items | first | escape }} <strong>{{ g.size }}</strong></a>
   {% endfor %}
 </div>

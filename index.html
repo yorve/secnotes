@@ -1,7 +1,7 @@
 ---
 layout: null
-title: Pentesting en español — Writeups, Linux y hardening
-description: Writeups de pentesting en español, técnicas de enumeración, escalada de privilegios y guías de hardening para aprender paso a paso.
+title: Ciberseguridad práctica en español
+description: Laboratorios resueltos, guías de hardening, retos defensivos, herramientas y noticias para aprender ciberseguridad con evidencia, paso a paso.
 image: /assets/img/secnotes-social.png
 ---
 <!DOCTYPE html>
@@ -34,21 +34,22 @@ input,select{display:block;background:var(--paper);color:inherit;border:1px soli
 <header><a class="logo" href="{{ site.baseurl }}/">Sec<i>Notes</i></a><nav aria-label="Secciones"><a href="{{ site.baseurl }}/articulos/">Laboratorios</a><a href="{{ site.baseurl }}/noticias.html">SecNews</a><a href="{{ site.baseurl }}/sectools/">SecTools</a><a href="{{ site.baseurl }}/secdefend/">SecDefend</a></nav><button id="theme-toggle"><span id="theme-text">Tema</span></button></header>
 <div class="bar"><span>Cuaderno de ciberseguridad de Yonathan Rivera</span><a href="{{ site.baseurl }}/empieza-aqui/">¿Primera visita? Empieza aquí ↗</a></div>
 <main id="main"><article class="feature"><div><small>Laboratorio Linux · BlueHorizon</small><h1>El rastro que dejó un agente en Debian</h1><p>¿Qué se descargó, cuándo se ejecutó y cómo consiguió volver a iniciarse? En este laboratorio crucé los registros de Sysmon, Auditd y Cron para reconstruir la secuencia.</p><a class="action" href="{{ site.baseurl }}/2026/12/18/TheHackerLabs-BlueHorizon.html">Leer mi investigación →</a></div><img src="{{ '/assets/img/BlueHorizon/faro-editorial.svg' | relative_url }}" width="600" height="410" alt="" fetchpriority="high"></article>
-<h2>Esta semana en SecNotes</h2><div class="cols">
+<h2>Prácticas y últimas novedades</h2><p>Martes y jueves, boletín SecNews; los viernes, una herramienta para practicar. Empieza cuando quieras.</p><div class="cols">
 <article><small>SecDefend · Caso 01</small><h3><a href="{{ site.baseurl }}/secdefend/?desde=secnotes">¿Fue realmente Camila?</a></h3><p>Varios intentos fallidos y luego un acceso correcto. Antes de cerrar la alerta, ¿qué le preguntarías a Camila?</p></article>
-<article><small>SecTools · curl</small><h3><a href="{{ site.baseurl }}/sectools/#curl">¿Adónde lleva ese enlace?</a></h3><p>Una respuesta HTTP puede darte la primera pista. Aprende a leer la cabecera <code>Location</code> y a seguir una redirección.</p></article>
+<article><small>SecTools · Viernes</small><h3><a href="{{ site.baseurl }}/sectools/">Practica la herramienta del viernes</a></h3><p>Prueba comandos en una terminal simulada, interpreta los resultados y completa un desafío. Puedes repetir las guías anteriores.</p></article>
 {% assign editions = site.boletines | where_exp: "e", "e.noticias" | sort: "path" | reverse %}
 {% assign edition = editions.first %}
+{% if edition %}{% assign edition_date = edition.path | split: '/' | last | slice: 0, 10 %}{% endif %}
 {% if edition.noticias.first.titulo contains 'Ciberseguridad y privacidad' %}
-<article><small>SecNews · 24 dic 2026</small><h3><a href="{{ site.baseurl }}/noticias.html#{{ edition.slug | escape }}">¿Tus datos están seguros y también son privados?</a></h3><p>Un servicio puede proteger tu contraseña y aun así recopilar más datos de los que esperas. El boletín explora esa diferencia.</p></article>
+<article><small>SecNews · {{ edition_date | date: '%d/%m/%Y' }}</small><h3><a href="{{ site.baseurl }}/noticias.html#{{ edition.slug | escape }}">¿Tus datos están seguros y también son privados?</a></h3><p>Un servicio puede proteger tu contraseña y aun así recopilar más datos de los que esperas. El boletín explora esa diferencia.</p></article>
 {% elsif edition %}
-<article><small>SecNews · Boletín</small><h3><a href="{{ site.baseurl }}/noticias.html#{{ edition.slug | escape }}">{{ edition.noticias.first.titulo | escape }}</a></h3><p>{{ edition.title | escape }}</p></article>
+<article><small>SecNews · {{ edition_date | date: '%d/%m/%Y' }}</small><h3><a href="{{ site.baseurl }}/noticias.html#{{ edition.slug | escape }}">{{ edition.noticias.first.titulo | escape }}</a></h3><p>{{ edition.title | escape }}</p></article>
 {% endif %}</div>
-<aside aria-label="Por tema"><a href="{{ site.baseurl }}/articulos/">Todos los laboratorios →</a><a href="{{ site.baseurl }}/temas/linux/">Linux</a><a href="{{ site.baseurl }}/temas/windows/">Windows y AD</a><a href="{{ site.baseurl }}/temas/pentesting-web/">Pentesting web</a><a href="{{ site.baseurl }}/metasploitable2">Hardening</a><a href="{{ site.baseurl }}/cheatsheet/">Comandos de consulta</a><a href="/tags/">Etiquetas</a><a href="/about/">Sobre SecNotes</a><a href="https://github.com/yorve/Auto_Recon">Auto-Recon</a></aside>
+<aside aria-label="Por tema"><a href="{{ site.baseurl }}/articulos/">Todos los laboratorios →</a><a href="{{ site.baseurl }}/temas/linux/">Linux</a><a href="{{ site.baseurl }}/temas/windows/">Windows y AD</a><a href="{{ site.baseurl }}/temas/pentesting-web/">Pentesting web</a><a href="{{ site.baseurl }}/metasploitable2">Hardening</a><a href="{{ site.baseurl }}/cheatsheet/">Comandos de consulta</a><a href="{{ '/tags/' | relative_url }}">Etiquetas</a><a href="{{ '/about' | relative_url }}">Sobre SecNotes</a><a href="https://github.com/yorve/Auto_Recon">Auto-Recon</a></aside>
 <section aria-labelledby="catalog-title">
       <h2 id="catalog-title" tabindex="-1">Archivo de laboratorios</h2>
       <p class="catalog-intro">Writeups y guías de laboratorio. Filtra por técnica o sistema para encontrar tu siguiente práctica.</p>
-      <aside aria-label="Selección para principiantes"><p><strong>Para principiantes:</strong> <a href="{{ '/secdefend/' | relative_url }}?desde=secnotes">leer tus primeros registros</a> · <a href="{{ '/sectools/' | relative_url }}#curl">practicar curl</a> · <a href="{{ '/secdefend/' | relative_url }}?desde=secnotes#caso-02">verificar un cambio de seguridad</a>.</p></aside>
+      <aside aria-label="Selección para principiantes"><p><strong>Para principiantes:</strong> empieza investigando una alerta y sigue practicando a tu ritmo. <a href="{{ '/empieza-aqui/' | relative_url }}#ruta-defensiva">Sigue la ruta de defensa digital →</a></p></aside>
       <div id="catalog-controls" hidden>
         <div class="filters">
           <label for="search-input">Buscar<input id="search-input" type="search" placeholder="Máquina, técnica o herramienta…" autocomplete="off"></label>
@@ -68,7 +69,7 @@ input,select{display:block;background:var(--paper);color:inherit;border:1px soli
           <div class="post-info">
             <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}{% if post.path contains 'CyberAcademy-Deloitte.md' %} · edición de {{ post.date | date: '%m/%Y' }}{% endif %}</a></h3>
             <p>{{ post.description | default: post.excerpt | strip_html | normalize_whitespace | truncatewords: 28 | escape }}</p>
-            <div class="post-tags">{% for tag in post.tags limit: 5 %}<a class="tag" href="{{ '/tags/' | relative_url }}#tag-{{ tag | downcase | slugify }}">{{ tag | escape }}</a>{% endfor %}</div>
+            <div class="post-tags">{% for tag in post.tags limit: 5 %}<a class="tag" href="{{ '/tags/' | relative_url }}#tag-{% assign tag_key = tag | downcase %}{% if tag_key == 'c++' %}c-plus-plus{% else %}{{ tag_key | slugify }}{% endif %}">{{ tag | escape }}</a>{% endfor %}</div>
             <div class="post-meta"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%d/%m/%Y' }}</time> · {% assign words = post.content | number_of_words %}{{ words | plus: 249 | divided_by: 250 | at_least: 1 }} min de lectura</div>
           </div>
         </article>

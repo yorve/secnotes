@@ -194,6 +194,8 @@ y `alias xml="sed 's/></>\n</g'"`
 
 Entonces, el alias **logs** permite consultar directamente los registros de Sysmon, mientras que **xml** facilita su lectura separando las etiquetas XML en distintas líneas.
 
+Si quieres practicar el filtrado con un registro ficticio, prueba [el ejercicio de grep en SecTools]({{ '/sectools/' | relative_url }}#grep).
+
 Contabilizamos los tipos de eventos registrados:
 
 ```bash
@@ -968,6 +970,8 @@ Adicionalmente, la plataforma no aceptó la respuesta correspondiente al comando
 ### Reflexión final
 
 Este laboratorio demuestra que el análisis forense no consiste únicamente en responder preguntas, sino en reconstruir los acontecimientos y justificar las conclusiones con evidencias. Desde un SOC, resulta especialmente útil centralizar los registros, detectar cambios en tareas programadas y correlacionar procesos mediante GUID y marcas temporales normalizadas.
+
+Para comparar con una investigación de eventos en Windows, sigue con [Santa Logs]({{ '/2026/06/12/TheHackerLabs-SantaLogs.html' | relative_url }}).
 
 ### Referencias
 

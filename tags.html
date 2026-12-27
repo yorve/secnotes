@@ -11,12 +11,12 @@ permalink: /tags/
 
 <p class="tag-cloud">
 {% for g in groups %}
-  <a href="#tag-{{ g.name | slugify }}">{{ g.items | first }} ({{ g.size }})</a>
+  <a href="#tag-{% assign tag_key = g.name | downcase %}{% if tag_key == 'c++' %}c-plus-plus{% else %}{{ tag_key | slugify }}{% endif %}">{{ g.items | first }} ({{ g.size }})</a>
 {% endfor %}
 </p>
 
 {% for g in groups %}
-<h2 id="tag-{{ g.name | slugify }}">{{ g.items | first }}</h2>
+<h2 id="tag-{% assign tag_key = g.name | downcase %}{% if tag_key == 'c++' %}c-plus-plus{% else %}{{ tag_key | slugify }}{% endif %}">{{ g.items | first }}</h2>
 <ul>
 {% for post in site.posts %}
   {% assign pt = post.tags | join: "|" | downcase | split: "|" %}

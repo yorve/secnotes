@@ -74,6 +74,7 @@ Efectivamente era la clave para desencriptar. Con eso respondemos todas las preg
 ---
 
 ### 🛡️ Otros Laboratorios y Writeups Relacionados
+- [BlueHorizon: reconstruye una investigación a partir de registros de Linux]({{ '/2026/12/18/TheHackerLabs-BlueHorizon.html' | relative_url }})
 - [TheHackerLabs: Kaboom - Walkthrough y Writeup](/secnotes/2026/10/24/TheHackerLabs-Kaboom.html)
 - [DockerLabs: Los 40 Ladrones - Writeup y Solución](/secnotes/2026/10/18/DockerLabs-Los40ladrones.html)
 - [TheHackerLabs: Rockstar - Writeup y Explotación](/secnotes/2026/10/29/TheHackerLabs-Rockstar.html)

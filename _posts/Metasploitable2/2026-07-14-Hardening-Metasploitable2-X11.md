@@ -3,7 +3,7 @@ layout: metasploitable2-post
 title: "Hardening de X11 en Metasploitable 2: Guía y Mitigaciones"
 date: 2026-07-14 09:15:00 -0400  
 img: /assets/img/metasploitable2/banner.png
-tags: [Metasploitable 2, X11]
+tags: [Metasploitable 2, X11, Hardening]
 description: "Aquí nos encontramos con otro canal de comunicación predeterminado para el Servidor x11, también conocido como X Windows System. Este sistema es la arquitect..."
 ---
 

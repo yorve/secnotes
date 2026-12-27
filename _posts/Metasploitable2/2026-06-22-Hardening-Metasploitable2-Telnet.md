@@ -54,6 +54,8 @@ Con esto ejecutado, intentamos acceder desde nuestra máquina atacante resultand
 
 ---
 
+En [SecDefend: ¿Puedes cerrar el cambio?]({{ '/secdefend/' | relative_url }}#caso-02) puedes practicar con datos ficticios cómo verificar que retirar un servicio no dejó al equipo sin acceso.
+
 ### 🛡️ Otros Laboratorios y Writeups Relacionados
 - [TheHackerLabs: Kaboom - Walkthrough y Writeup](/secnotes/2026/10/24/TheHackerLabs-Kaboom.html)
 - [DockerLabs: Los 40 Ladrones - Writeup y Solución](/secnotes/2026/10/18/DockerLabs-Los40ladrones.html)

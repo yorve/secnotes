@@ -3,7 +3,7 @@ layout: metasploitable2-post
 title: "Hardening de Tomcat en Metasploitable 2: Guía y Mitigaciones"
 date: 2026-07-14 09:30:00 -0400  # 
 img: /assets/img/metasploitable2/banner.png
-tags: [Metasploitable 2, Tomcat, RCE]
+tags: [Metasploitable 2, Tomcat, RCE, Hardening]
 description: "Mientras que el puerto 8009 gestiona el protocolo AJP, el puerto 8180 aloja la interfaz de cara al usuario: El servidor HTTP de Apache Tomcat. Es el puerto a..."
 ---
 

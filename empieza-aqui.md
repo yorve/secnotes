@@ -1,11 +1,22 @@
 ---
 layout: post
 title: Empieza aquí
-description: Una ruta de aprendizaje para practicar pentesting y conectar cada hallazgo con su detección y mitigación.
+description: Ruta de aprendizaje gratuita de ciberseguridad: investiga tu primera alerta, filtra registros, estudia laboratorios y aprende a verificar cambios de seguridad.
 permalink: /empieza-aqui/
 ---
 
 Este es mi cuaderno de aprendizaje de ciberseguridad. Encontrarás resoluciones de laboratorios, comandos de referencia y una serie dedicada a corregir configuraciones vulnerables.
+
+<h2 id="ruta-defensiva">Ruta de defensa digital para empezar</h2>
+
+Si estás aprendiendo ciberseguridad, no necesitas instalar herramientas para comenzar. Haz una práctica corta y luego contrasta lo aprendido con un laboratorio.
+
+1. **Investiga tu primera alerta.** [Caso 01: ¿Fue realmente Camila?]({{ '/secdefend/' | relative_url }}?desde=secnotes). Ordena los registros, decide qué investigarías y redacta tu mini-informe antes de consultar la siguiente guía (10–15 minutos).
+2. **Practica cómo filtrar registros.** [Guía de grep en SecTools]({{ '/sectools/' | relative_url }}#grep). Después de tu primer caso, utiliza una terminal simulada para encontrar eventos y distinguir observaciones de conclusiones.
+3. **Lee una investigación completa.** Elige [BlueHorizon, análisis forense en Linux]({{ '/2026/12/18/TheHackerLabs-BlueHorizon.html' | relative_url }}) o [Santa Logs, análisis de eventos en Windows]({{ '/2026/06/12/TheHackerLabs-SantaLogs.html' | relative_url }}). Anota qué evidencia respalda la conclusión.
+4. **Verifica un cambio de seguridad.** [Caso 02: ¿Puedes cerrar el cambio?]({{ '/secdefend/' | relative_url }}?desde=secnotes#caso-02). Practica la toma de decisiones antes de dar por terminado un cambio de hardening.
+
+**Vuelve cuando quieras.** Consulta [SecNews]({{ '/noticias.html' | relative_url }}) los martes y jueves, y practica una nueva herramienta de [SecTools]({{ '/sectools/' | relative_url }}) los viernes. No necesitas completar todo en una sesión.
 
 ## 1. Prepara tu base
 

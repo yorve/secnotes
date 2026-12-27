@@ -3,7 +3,7 @@ layout: metasploitable2-post
 title: "Hardening de ajp13 en Metasploitable 2: Guía y Mitigaciones"
 date: 2026-07-14 09:25:00 -0400  # 
 img: /assets/img/metasploitable2/banner.png
-tags: [Metasploitable 2, ajp13, CVE-2020-1938]
+tags: [Metasploitable 2, ajp13, CVE-2020-1938, Hardening]
 description: "En este puerto se aloja AJP13 (Apache JServ Protocol versión 1.3)"
 ---
 

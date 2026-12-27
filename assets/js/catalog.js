@@ -11,18 +11,26 @@
   const next = document.getElementById('next-page');
   const pageStatus = document.getElementById('page-status');
   const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const entries = cards.map(card => ({card, text: normalize(card.dataset.search), tags: JSON.parse(card.dataset.tags), system: card.dataset.system}));
+  const tagKey = value => value.toLowerCase();
+  const seenTags = new Set();
+  for (const option of [...tag.options]) {
+    if (!option.value) continue;
+    const key = tagKey(option.value);
+    if (seenTags.has(key)) option.remove();
+    else seenTags.add(key);
+  }
+  const entries = cards.map(card => ({card, text: normalize(card.dataset.search), tags: JSON.parse(card.dataset.tags).map(tagKey), system: card.dataset.system}));
   let page = 1;
   const size = 9;
   function render(reset = false) {
     if (reset) page = 1;
     const terms = normalize(search.value.trim()).split(/\s+/).filter(Boolean);
-    const matches = entries.filter(entry => terms.every(term => entry.text.includes(term)) && (!tag.value || entry.tags.includes(tag.value)) && (!system.value || entry.system === system.value));
+    const matches = entries.filter(entry => terms.every(term => entry.text.includes(term)) && (!tag.value || entry.tags.includes(tagKey(tag.value))) && (!system.value || entry.system === system.value));
     const pages = Math.max(1, Math.ceil(matches.length / size));
     page = Math.min(page, pages);
     cards.forEach(card => { card.hidden = true; });
     matches.slice((page - 1) * size, page * size).forEach(entry => { entry.card.hidden = false; });
-    status.textContent = matches.length ? `${matches.length} artículos encontrados` : 'No hay coincidencias. Prueba otra técnica o restablece los filtros.';
+    status.textContent = matches.length ? `${matches.length} ${matches.length === 1 ? 'artículo encontrado' : 'artículos encontrados'}` : 'No hay coincidencias. Prueba otra técnica o restablece los filtros.';
     pageStatus.textContent = `Página ${page} de ${pages}`;
     previous.disabled = page === 1;
     next.disabled = page === pages;
