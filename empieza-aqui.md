@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Empieza aquí
-description: Ruta de aprendizaje gratuita de ciberseguridad: investiga tu primera alerta, filtra registros, estudia laboratorios y aprende a verificar cambios de seguridad.
+description: "Ruta de aprendizaje gratuita de ciberseguridad: investiga tu primera alerta, filtra registros, estudia laboratorios y aprende a verificar cambios de seguridad."
 permalink: /empieza-aqui/
 ---
 

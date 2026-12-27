@@ -1,5 +1,5 @@
 title: SecNotes
-description: Ciberseguridad práctica en español: laboratorios, hardening, defensa digital, herramientas y noticias.
+description: "Ciberseguridad práctica en español: laboratorios, hardening, defensa digital, herramientas y noticias."
 baseurl: "/secnotes"
 url: "https://yorve.github.io"
 theme: null
