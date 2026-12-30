@@ -191,6 +191,11 @@ description: 'Boletines en español sobre incidentes, vulnerabilidades, defensa 
       <h2 id="suscripcion-titulo">Recibe SecNews en tu correo</h2>
       <p>Publicamos los martes y jueves. En follow.it, elige la entrega por correo y confirma tu suscripción desde tu bandeja de entrada.</p>
       <p><a href="https://follow.it/{{ '/secnews.xml' | absolute_url | remove_first: 'https://' | escape }}" rel="noreferrer">Suscribirme en follow.it ↗</a> · <a href="{{ '/secnews.xml' | relative_url }}">Usar RSS</a></p>
+      <details>
+        <summary>¿Te pide follow.it la dirección del boletín?</summary>
+        <p>Copia esta dirección en el buscador de follow.it y selecciona SecNews.</p>
+        <code style="overflow-wrap:anywhere">{{ '/secnews.xml' | absolute_url | escape }}</code>
+      </details>
       <p><small>follow.it gestiona tu dirección. Puedes darte de baja desde el enlace «Unfollow» de cada correo.</small></p>
     </aside>
 
@@ -252,7 +257,8 @@ description: 'Boletines en español sobre incidentes, vulnerabilidades, defensa 
     <span>
       <a href="{{ '/' | relative_url }}">Inicio</a> ·
       <a href="{{ '/stats/' | relative_url }}">Estadísticas</a> ·
-      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+      <a href="{{ '/secnews.xml' | relative_url }}">RSS de SecNews</a> ·
+      <a href="{{ '/feed.xml' | relative_url }}">RSS de artículos</a>
     </span>
   </div>
 </footer>
