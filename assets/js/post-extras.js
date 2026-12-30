@@ -27,10 +27,14 @@
   // Tabla de contenidos automática (h2/h3)
   var heads = root.querySelectorAll('h2, h3');
   if (heads.length < 3) return;
-  var toc = document.createElement('nav');
+  var toc = document.createElement('details');
   toc.className = 'toc post-toc';
-  toc.setAttribute('aria-label', 'Índice del artículo');
-  toc.innerHTML = '<strong>Contenido</strong><ul></ul>';
+  toc.innerHTML = '<summary>Contenido</summary><nav aria-label="Índice del artículo"><ul></ul></nav>';
+  var summary = toc.querySelector('summary');
+  toc.style.padding = '0';
+  summary.style.padding = '12px 16px';
+  summary.style.cursor = 'pointer';
+  toc.querySelector('nav').style.padding = '0 16px 16px';
   var ul = toc.querySelector('ul');
   heads.forEach(function (h, i) {
     if (!h.id) h.id = 'sec-' + i;
