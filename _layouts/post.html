@@ -297,8 +297,12 @@ layout: null
     </style>
     <link rel="stylesheet" href="{{ '/assets/css/site-improvements.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/sections.css' | relative_url }}">
+{% if page.collection == 'posts' %}
+  <link rel="stylesheet" href="{{ '/assets/css/fira-code.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/post-editorial.css' | relative_url }}">
+{% endif %}
 </head>
-<body>
+<body{% if page.collection == 'posts' %} class="sn-post"{% endif %}>
 <a class="skip-link" href="#main">Saltar al contenido</a>
 
     <!-- BARRA DE PROGRESO DE LECTURA -->
@@ -307,6 +311,9 @@ layout: null
     </div>
 
     <div class="main-wrapper">
+        {% if page.collection == 'posts' %}
+        <header class="sn-head"><a class="logo" href="{{ site.baseurl }}/">Sec<i>Notes</i></a><nav aria-label="Secciones"><a href="{{ site.baseurl }}/articulos/">Laboratorios</a><a href="{{ site.baseurl }}/noticias.html">SecNews</a><a href="{{ site.baseurl }}/sectools/">SecTools</a><a href="{{ site.baseurl }}/secdefend/">SecDefend</a></nav><button id="theme-toggle"><span id="theme-text">Tema</span></button></header>
+        {% else %}
         <aside class="sidebar">
             <div class="sidebar-content">
                 <a href="{{ site.baseurl }}/" class="sidebar-logo">
@@ -340,18 +347,22 @@ layout: null
                 </div>
             </div>
         </aside>
+        {% endif %}
 
         <main class="content-area" id="main">
             {% if page.tags contains "Metasploitable 2" %}
                 <a href="{{ site.baseurl }}/metasploitable2" class="volver" style="color: var(--accent); text-decoration: none;">← Volver al proyecto</a>
-            {% else %}
+            {% elsif page.collection != 'posts' %}
                 <a href="{{ site.baseurl }}/" class="volver" style="color: var(--accent); text-decoration: none;">← Volver al inicio</a>
             {% endif %}
-            {% if page.collection == 'posts' %}<nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="{{ '/' | relative_url }}">Inicio</a> / <a href="{{ '/articulos/' | relative_url }}">Laboratorios</a> / <span>{{ page.title | escape }}</span></nav>{% endif %}
+            {% if page.collection == 'posts' %}<nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="{{ '/' | relative_url }}">Inicio</a> / <a href="{{ '/articulos/' | relative_url }}">Laboratorios</a></nav>{% endif %}
             <h1>{{ page.title | escape }}</h1>
             <div class="post-meta">
                 {% if page.date %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%d/%m/%Y' }}</time>{% if page.last_modified_at %} · Actualizado: {{ page.last_modified_at | date: '%d/%m/%Y' }}{% endif %}{% else %}SecNotes · Guías y recursos{% endif %}
             </div>
+            {% if page.collection == 'posts' and page.tags.size > 0 %}
+            <div class="post-meta">{{ page.tags | join: ' · ' | escape }}</div>
+            {% endif %}
             <hr>
             <div class="markdown-content" id="post-content">
                 {{ content }}
@@ -361,6 +372,21 @@ layout: null
             {% include post-extras.html %}
             
         </main>
+        {% if page.collection == 'posts' %}
+        <footer class="sn-foot">
+          <span>© {{ site.time | date: '%Y' }} Yonathan Rivera</span>
+          <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+          <details><summary>Más recursos</summary><nav aria-label="Recursos" style="display:grid;gap:12px;margin-top:12px"><a href="{{ '/empieza-aqui/' | relative_url }}" class="resource"{% if page.url == "/empieza-aqui/" %} aria-current="page"{% endif %}><i class="fas fa-compass" aria-hidden="true"></i> Empieza aquí</a>
+    <a href="{{ site.baseurl }}/metasploitable2" class="resource">
+        <i class="fas fa-shield-alt" aria-hidden="true"></i> Hardening Metasploitable 2
+    </a>
+    <a href="{{ site.baseurl }}/cheatsheet" class="resource"{% if page.url == "/cheatsheet/" %} aria-current="page"{% endif %}><i class="fas fa-terminal" aria-hidden="true"></i> Cheatsheet</a>
+    <a href="{{ '/stats/' | relative_url }}" class="resource"{% if page.url == "/stats/" %} aria-current="page"{% endif %}><i class="fas fa-chart-bar" aria-hidden="true"></i> Estadísticas</a>
+    <a href="{{ site.baseurl }}/tags" class="resource"{% if page.url == "/tags/" %} aria-current="page"{% endif %}><i class="fas fa-tags" aria-hidden="true"></i> Etiquetas</a>
+    <a href="{{ site.baseurl }}/about" class="resource"{% if page.url == "/about.html" or page.url == "/about" %} aria-current="page"{% endif %}><i class="fas fa-user" aria-hidden="true"></i> Sobre SecNotes</a>
+    <a href="https://github.com/yorve/Auto_Recon" target="_blank" rel="noopener noreferrer" class="resource"><i class="fas fa-code-branch" aria-hidden="true"></i> Auto-Recon</a></nav></details>
+        </footer>
+        {% endif %}
     </div>
 
     <!-- SCRIPTS DE COMPORTAMIENTO (TEMA Y BARRA DE PROGRESO) -->
