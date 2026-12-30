@@ -9,7 +9,7 @@ description: 'Boletines en español sobre incidentes, vulnerabilidades, defensa 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   {% seo %}
-  {% feed_meta %}
+  <link rel="alternate" type="application/rss+xml" title="SecNews" href="{{ '/secnews.xml' | absolute_url }}">
   {% include google-analytics.html %}
   <link rel="icon" href="{{ '/favicon.ico' | relative_url }}">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -186,6 +186,13 @@ description: 'Boletines en español sobre incidentes, vulnerabilidades, defensa 
       <span class="news-pill">Última edición: <strong>{{ valid_editions.first.title | escape }}</strong></span>
       {% endif %}
     </div>
+
+    <aside class="glossary-box" id="suscripcion" aria-labelledby="suscripcion-titulo" style="scroll-margin-top:6rem">
+      <h2 id="suscripcion-titulo">Recibe SecNews en tu correo</h2>
+      <p>Publicamos los martes y jueves. En follow.it, elige la entrega por correo y confirma tu suscripción desde tu bandeja de entrada.</p>
+      <p><a href="https://follow.it/{{ '/secnews.xml' | absolute_url | remove_first: 'https://' | escape }}" rel="noreferrer">Suscribirme en follow.it ↗</a> · <a href="{{ '/secnews.xml' | relative_url }}">Usar RSS</a></p>
+      <p><small>follow.it gestiona tu dirección. Puedes darte de baja desde el enlace «Unfollow» de cada correo.</small></p>
+    </aside>
 
     <aside class="glossary-box" aria-labelledby="secdefend-invite-title">
       <h2 id="secdefend-invite-title">Pon en práctica lo que lees</h2>
