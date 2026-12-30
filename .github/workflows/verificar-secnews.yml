@@ -1,0 +1,37 @@
+name: Verificar SecNews sin desplegar
+on:
+  push:
+    branches: [mejora/lecturas-secnotes-3012]
+permissions:
+  contents: read
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Validar RSS y destinos
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          from urllib.parse import urlsplit
+          root = Path('_site')
+          page = (root/'noticias.html').read_text()
+          assert 'id="suscripcion"' in page
+          assert 'https://follow.it/yorve.github.io/secnotes/secnews.xml' in page
+          items = ET.parse(root/'secnews.xml').findall('channel/item')
+          assert items and len(set(i.findtext('guid') for i in items)) == len(items)
+          for item in items:
+              link = urlsplit(item.findtext('link'))
+              assert link.path == '/secnotes/noticias.html' and link.fragment
+              assert page.count(f'id="{link.fragment}"') == 1, link
+              assert item.findtext('description').strip()
+          print(len(items), 'ediciones verificadas')
+          PY
