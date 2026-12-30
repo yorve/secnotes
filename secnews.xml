@@ -1,0 +1,35 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>SecNews · SecNotes</title>
+  <link>{{ '/noticias.html' | absolute_url | xml_escape }}</link>
+  <atom:link href="{{ '/secnews.xml' | absolute_url | xml_escape }}" rel="self" type="application/rss+xml"/>
+  <description>Actualidad en ciberseguridad en español, cada martes y jueves.</description>
+  <language>es</language>
+  {% assign editions = site.boletines | where_exp: "e", "e.noticias" | sort: "path" | reverse %}
+  {% for edition in editions limit:20 %}
+    {% assign edition_id = edition.slug %}
+    {% if edition.path contains '2026-11-27-noticias-ia.md' %}{% assign edition_id = 'noticias-ia-2026-11-27' %}{% endif %}
+    {% assign target = '/noticias.html' | absolute_url | append: '#' | append: edition_id %}
+    {% capture summary %}
+      {% assign stories = edition.noticias | sort: "fecha" | reverse %}
+      {% for news in stories %}
+        <h3>{{ news.titulo | escape }}</h3>
+        <p>{{ news.resumen | escape }}</p>
+        <p>Fuente: {{ news.fuente | escape }}</p>
+      {% endfor %}
+      <p><a href="{{ target | escape }}">Leer la edición con todas las fuentes en SecNews</a></p>
+    {% endcapture %}
+    <item>
+      <title>{{ edition.title | xml_escape }}</title>
+      <link>{{ target | xml_escape }}</link>
+      <guid isPermaLink="true">{{ target | xml_escape }}</guid>
+      <description>{{ summary | strip | xml_escape }}</description>
+    </item>
+  {% endfor %}
+</channel>
+</rss>
