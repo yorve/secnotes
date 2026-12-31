@@ -1,0 +1,23 @@
+---
+title: "Boletín de IA y ciberseguridad del 31/12/2026"
+slug: "noticias-ia-2026-12-31"
+noticias:
+  - fecha: "2026-12-30"
+    fuente: "ANCI Chile"
+    titulo: "ANCI presenta su balance de 2026: más instituciones reportan incidentes"
+    resumen: "La Agencia Nacional de Ciberseguridad informó 566 reportes de incidentes de efecto significativo entre enero y el 15 de octubre de 2026, frente a 213 en todo 2025. La directora nacional (s) explicó que más instituciones están reportando, entre otros factores. Los períodos y la cobertura son distintos: el incremento de reportes no equivale a un incremento del número de ataques. La agencia recomienda reforzar la autenticación multifactor, segmentar redes y limitar privilegios."
+    categoria: "Ciberseguridad"
+    url: "https://anci.gob.cl/noticias/directora-nacional-s-anci-realiza-balance-del-2026-en-el-mercurio/"
+  - fecha: "2026-12-29"
+    fuente: "Google"
+    titulo: "Google confirma la extracción no autorizada de código de modelos Gemini"
+    resumen: "Google comunicó que durante el 24 y 25 de diciembre se obtuvieron copias de código de versiones de Gemini 4 Hydrogen y Gemini 4 Carbon en un entorno de pruebas separado. La empresa bloqueó el acceso y, según su comunicado, no ha identificado señales de manipulación de modelos ni de acceso no autorizado a datos de clientes, usuarios o entrenamiento. El alcance confirmado es el código; no se ha confirmado la extracción de pesos de los modelos. El caso recuerda la importancia de proteger y monitorear también los entornos de pruebas."
+    categoria: "Ciberseguridad"
+    url: "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+  - fecha: "2026-12-29"
+    fuente: "NIST"
+    titulo: "NIST publica una guía final de respuesta y recuperación ante incidentes industriales"
+    resumen: "El NCCoE del NIST publicó la guía SP 1800-41, que presenta prácticas de respuesta y recuperación demostradas en un entorno de manufactura simulado con once colaboradores. Incluye restauración con respaldos y reducción de interrupciones operativas; es una guía práctica, no una nueva obligación. Pregunta para quienes practican defensa digital: ¿qué evidencia permite confirmar que un servicio se recuperó, más allá de verlo encendido?"
+    categoria: "Ciberseguridad"
+    url: "https://csrc.nist.gov/pubs/sp/1800/41/final"
+---
