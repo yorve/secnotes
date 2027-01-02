@@ -1,7 +1,7 @@
 ---
 layout: null
 title: SecTools · Herramientas prácticas de ciberseguridad
-description: Aprende a filtrar logs con grep, consultar respuestas HTTP con curl y comprender auditorías de contraseñas con John the Ripper.
+description: Aprende a investigar registros Linux con journalctl y grep, consultar respuestas HTTP con curl y comprender auditorías de contraseñas con John the Ripper.
 permalink: /sectools/
 ---
 <!doctype html>
@@ -63,15 +63,87 @@ article :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 #grep .grep-ejemplo{padding:.6rem 0}
 #grep h3{font-size:1.15rem}
 .intro h2{font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.04;margin:.35em 0}
+
+#journalctl{scroll-margin-top:1rem}
+#journalctl-accion{display:block;width:100%;background:var(--card);color:var(--text);font:inherit;padding:.6rem;border:1px solid var(--border);margin:.4rem 0 1rem}
+#journalctl .journalctl-primary{background:#85e3cd;color:#09232e;font-weight:bold;border:1px solid #1d6b63}
+#journalctl-orden{color:#8de7cb}
+#journalctl-salida:empty{display:none}
+#journalctl-reto label{display:block;border-bottom:1px solid var(--border);padding:.6rem;cursor:pointer}
+#journalctl-reto label:has(:checked){background:var(--card);color:var(--accent)}
+#journalctl summary{cursor:pointer}
+#journalctl .journalctl-ejemplo{padding:.6rem 0}
+#journalctl h3{font-size:1.15rem}
 </style></head><body><div class="container">
 {% include nav.html %}
 <main id="main">
+<article id="journalctl" aria-labelledby="journalctl-titulo">
+<header class="intro">
+<span>SecTools · Viernes de herramientas · <time datetime="2027-01-01">1 de enero de 2027</time></span>
+<h1 id="journalctl-titulo">journalctl: investiga qué pasó en un servicio Linux</h1>
+<p>Esta herramienta permite consultar los registros de systemd y filtrar por servicio, hora o gravedad, sin modificar el sistema. En el <a href="{{ '/2026/12/18/TheHackerLabs-BlueHorizon.html' | relative_url }}">laboratorio BlueHorizon</a> se utilizó para revisar arranques y registros de Sysmon.</p>
+<nav aria-label="Herramientas de SecTools"><a href="#journalctl-practica">Practicar journalctl</a><a href="#journalctl-comandos">Comandos para tu equipo</a><a href="#grep">grep</a><a href="#curl">curl</a><a href="#john-the-ripper">John the Ripper</a></nav>
+</header>
+<section id="journalctl-practica">
+<h2>Mini-laboratorio: ¿se recuperó el respaldo?</h2>
+<p>Analiza estos seis registros ficticios del 1 de enero (UTC). Hubo un error y después un nuevo intento. ¿Qué evidencia falta?</p>
+<details open><summary>Ver los registros del ejercicio</summary><pre id="journalctl-registros">Jan 01 12:10:00 lab-demo scheduler-demo: Tarea de respaldo programada
+Jan 01 12:12:00 lab-demo backup-demo: Inicio del respaldo
+Jan 01 12:13:00 lab-demo backup-demo: Error: destino no disponible
+Jan 01 12:14:00 lab-demo monitor-demo: Advertencia: respaldo pendiente
+Jan 01 12:18:00 lab-demo backup-demo: Nuevo intento de respaldo iniciado
+Jan 01 12:19:00 lab-demo monitor-demo: Servicio activo</pre></details>
+<div id="journalctl-simulador" hidden>
+<p>Elige un comando y ejecútalo. La terminal es una simulación local con los registros del ejercicio; no ejecuta comandos reales ni consulta los registros de tu equipo. Horas UTC.</p>
+<label for="journalctl-accion">¿Qué quieres investigar?</label>
+<select id="journalctl-accion"><option value="0">Últimos tres eventos</option><option value="1">Filtrar por servicio</option><option value="2">Acotar por horario</option><option value="3">Priorizar errores y advertencias</option><option value="4">Ver solo los mensajes</option></select>
+<div class="shell"><div class="line"><span>Terminal simulada</span><span id="journalctl-cuenta"></span></div>
+<pre id="journalctl-orden"></pre><button class="copy-example journalctl-primary" id="journalctl-ejecutar" type="button">Ejecutar comando</button>
+<pre id="journalctl-salida" aria-live="polite"></pre></div>
+<p id="journalctl-pista" role="status"></p>
+<progress id="journalctl-avance" aria-label="Avance de la práctica de journalctl" max="6" value="0"></progress>
+<div class="line"><span id="journalctl-progreso" role="status"></span><button class="copy-example" type="button" id="journalctl-reiniciar">Reiniciar práctica</button></div>
+<small id="journalctl-guardado">El avance se guarda en este navegador; no se envían tus respuestas.</small>
+</div>
+<noscript>Activa JavaScript para usar la terminal simulada. Los cinco comandos y resultados del ejercicio también están disponibles abajo.</noscript>
+</section>
+<section id="journalctl-reto"><h2>Desafío del viernes</h2>
+<p>A las 12:19 el servicio aparece activo. ¿Podemos confirmar que el respaldo terminó correctamente?</p>
+<form id="journalctl-pregunta" hidden><fieldset><legend>Elige la conclusión respaldada por los registros.</legend>
+<label><input type="radio" name="journalctl-decision" value="confirmado" required> Sí, porque el monitor indica que el servicio está activo.</label>
+<label><input type="radio" name="journalctl-decision" value="pendiente" required> No; hubo un nuevo intento, pero aún falta verificar el resultado del respaldo.</label>
+<label><input type="radio" name="journalctl-decision" value="fallo" required> No, porque sabemos con certeza que el segundo intento falló.</label>
+</fieldset><button class="copy-example journalctl-primary" type="submit">Comprobar respuesta</button><p id="journalctl-respuesta" role="status"></p></form>
+<details id="journalctl-solucion"><summary>Ver respuesta explicada</summary><p>No. Hubo un nuevo intento y el servicio estaba activo, pero falta comprobar que el respaldo se completó y verificar su integridad o una restauración de prueba.</p></details>
+</section>
+<section id="journalctl-comandos"><h2>5 comandos para practicar</h2>
+<p>En Linux con systemd, estos comandos son de consulta. Los nombres de servicios y las salidas siguientes son ficticios: en tu equipo usa el nombre real del servicio que estés autorizado a revisar. Añade <code>--no-pager</code> para mostrar directamente la salida y <code>--utc</code> para verla en UTC. El resultado real dependerá de tu journal y de tus permisos.</p>
+<p><a id="journalctl-datos" hidden download="backup-demo.txt">Descargar registros del ejercicio (.txt)</a> <span id="journalctl-separador" hidden>·</span> <a id="journalctl-ficha" hidden download="SecTools-journalctl.txt">Descargar ficha (.txt)</a></p>
+<p><small>El archivo de texto es una referencia para estudiar; no es un archivo binario de journalctl.</small></p>
+<div class="journalctl-ejemplo"><h3>1. Últimos tres eventos</h3><pre><code>journalctl -n 3</code></pre><p><strong>Qué mirar en el ejercicio.</strong> Muestra 12:14, 12:18 y 12:19. Es una primera revisión, no todo el historial.</p><details><summary>Ver salida con los registros ficticios</summary><pre>Jan 01 12:14:00 lab-demo monitor-demo: Advertencia: respaldo pendiente
+Jan 01 12:18:00 lab-demo backup-demo: Nuevo intento de respaldo iniciado
+Jan 01 12:19:00 lab-demo monitor-demo: Servicio activo</pre></details></div>
+<div class="journalctl-ejemplo"><h3>2. Filtrar por servicio</h3><pre><code>journalctl -u backup-demo.service</code></pre><p><strong>Qué mirar en el ejercicio.</strong> Solo los tres registros del respaldo: el inicio, la falla y el nuevo intento.</p><details><summary>Ver salida con los registros ficticios</summary><pre>Jan 01 12:12:00 lab-demo backup-demo: Inicio del respaldo
+Jan 01 12:13:00 lab-demo backup-demo: Error: destino no disponible
+Jan 01 12:18:00 lab-demo backup-demo: Nuevo intento de respaldo iniciado</pre></details></div>
+<div class="journalctl-ejemplo"><h3>3. Acotar por horario</h3><pre><code>journalctl --since "2027-01-01 12:12:00 UTC" --until "2027-01-01 12:14:00 UTC"</code></pre><p><strong>Qué mirar en el ejercicio.</strong> Aparecen el inicio, el error y la advertencia. Sirve para reconstruir una línea temporal.</p><details><summary>Ver salida con los registros ficticios</summary><pre>Jan 01 12:12:00 lab-demo backup-demo: Inicio del respaldo
+Jan 01 12:13:00 lab-demo backup-demo: Error: destino no disponible
+Jan 01 12:14:00 lab-demo monitor-demo: Advertencia: respaldo pendiente</pre></details></div>
+<div class="journalctl-ejemplo"><h3>4. Priorizar errores y advertencias</h3><pre><code>journalctl -p warning</code></pre><p><strong>Qué mirar en el ejercicio.</strong> Devuelve los eventos de 12:13 y 12:14. warning incluye advertencias y niveles más graves; deja fuera los mensajes informativos.</p><details><summary>Ver salida con los registros ficticios</summary><pre>Jan 01 12:13:00 lab-demo backup-demo: Error: destino no disponible
+Jan 01 12:14:00 lab-demo monitor-demo: Advertencia: respaldo pendiente</pre></details></div>
+<div class="journalctl-ejemplo"><h3>5. Ver solo los mensajes</h3><pre><code>journalctl -u backup-demo.service -o cat</code></pre><p><strong>Qué mirar en el ejercicio.</strong> Lee el contenido sin los metadatos. Para documentar evidencia conserva también la hora, el equipo y el origen.</p><details><summary>Ver salida con los registros ficticios</summary><pre>Inicio del respaldo
+Error: destino no disponible
+Nuevo intento de respaldo iniciado</pre></details></div>
+</section>
+<section><h2>Para recordar</h2><p>Trabaja en un equipo o laboratorio autorizado, confirma la zona horaria y no publiques registros con datos sensibles. Que un servicio esté activo no demuestra que su tarea terminó.</p>
+<p><a href="https://www.freedesktop.org/software/systemd/man/latest/journalctl.html">Documentación oficial de journalctl</a> · <a href="{{ '/2026/12/18/TheHackerLabs-BlueHorizon.html' | relative_url }}">Investiga BlueHorizon</a> · <a href="{{ '/secdefend/' | relative_url }}#caso-02">Practica la verificación en SecDefend</a></p><a href="#journalctl">Volver al inicio de journalctl</a></section>
+</article>
 <article id="grep" aria-labelledby="grep-titulo">
 <header class="intro">
 <span>SecTools · Viernes de herramientas · <time datetime="2026-12-25">25 de diciembre de 2026</time></span>
-<h1 id="grep-titulo">grep: encuentra la evidencia entre cientos de logs</h1>
+<h2 id="grep-titulo">grep: encuentra la evidencia entre cientos de logs</h2>
 <p>En Linux, <code>grep</code> permite buscar líneas que coinciden con un texto o patrón sin modificar el archivo. En <a href="{{ '/2026/12/18/TheHackerLabs-BlueHorizon.html' | relative_url }}">BlueHorizon</a> lo utilizamos para filtrar registros de Sysmon durante una investigación forense.</p>
-<nav aria-label="Herramientas de SecTools"><a href="#grep-practica">Practicar grep</a><a href="#grep-comandos">Comandos para tu equipo</a><a href="#curl">Practicar curl</a><a href="#john-the-ripper">John the Ripper</a></nav>
+<nav aria-label="Guía de grep"><a href="#journalctl">Nueva guía · journalctl</a><a href="#grep-practica">Practicar grep</a><a href="#grep-comandos">Comandos para tu equipo</a><a href="#curl">Practicar curl</a><a href="#john-the-ripper">John the Ripper</a></nav>
 </header>
 <section id="grep-practica">
 <h2>Tu escenario de investigación</h2>
@@ -141,7 +213,7 @@ article :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 <span>SecTools · Viernes de herramientas</span>
 <h2>¿Adónde te lleva ese enlace?</h2>
 <p>Alguien te pasa un enlace corto a una guía. Antes de seguirlo, averigua qué destino propone el servidor. Con <code>curl</code> puedes verlo en la terminal.</p>
-<nav aria-label="Guía de curl"><a href="#get">Comandos para tu equipo</a><a href="#reto">Desafío del viernes</a><a href="#john-the-ripper">Otra herramienta · John</a><a href="#grep">Nueva guía · grep</a></nav>
+<nav aria-label="Guía de curl"><a href="#get">Comandos para tu equipo</a><a href="#reto">Desafío del viernes</a><a href="#john-the-ripper">Otra herramienta · John</a><a href="#grep">Practicar grep</a></nav>
 </header>
 <section id="practica" hidden>
 <h2>Prueba curl aquí</h2>
@@ -360,5 +432,75 @@ article :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
   preview(); progress(false);
   for (const id of ['simulador','pregunta','datos','ficha','separador']) el(id).hidden = false;
 })();
+</script>
+<script>
+(function(demos,solution) {
+ const el = id => document.getElementById('journalctl-' + id);
+ const key = 'secnotes.journalctl.v1';
+ const select = el('accion'), quiz = el('pregunta');
+ let done = new Set();
+ const storageError = () => { el('guardado').textContent = 'El almacenamiento local está bloqueado. El avance podría perderse al cerrar la página.'; };
+ try {
+   const saved = JSON.parse(localStorage.getItem(key));
+   if (Array.isArray(saved)) done = new Set(saved.filter(n => Number.isInteger(n) && n >= 0 && n <= 5));
+ } catch { storageError(); }
+ function progress(save = true) {
+   if (save) { try { localStorage.setItem(key,JSON.stringify([...done])); } catch { storageError(); } }
+   el('avance').value = done.size;
+   el('cuenta').textContent = (done.size-Number(done.has(5)))+' de 5 comandos';
+   el('progreso').textContent = done.size===6?'¡Práctica de journalctl completada!':done.size+' de 6 pasos · '+(done.has(5)?'Desafío superado':'Desafío pendiente');
+ }
+ function preview() {
+   const n = Number(select.value);
+   el('orden').textContent = '$ '+demos[n].cmd;
+   el('salida').textContent = '';
+   el('pista').textContent = done.has(n)?'Ya probaste este comando. Puedes repetirlo.':'';
+ }
+ select.addEventListener('change',preview);
+ el('ejecutar').addEventListener('click',()=>{
+   const n=Number(select.value);
+   el('salida').textContent=demos[n].output;
+   el('pista').textContent=demos[n].why;
+   done.add(n);progress();
+ });
+ quiz.addEventListener('submit',event=>{
+   event.preventDefault();
+   if(quiz.elements['journalctl-decision'].value==='pendiente'){
+     el('respuesta').textContent='¡Correcto! '+solution;
+     done.add(5);progress();
+   }else{
+     el('respuesta').textContent='Revisa el último mensaje del respaldo y el del monitor. ¿Alguno confirma que terminó o falló el segundo intento?';
+   }
+ });
+ quiz.addEventListener('change',()=>{el('respuesta').textContent='';});
+ el('reiniciar').addEventListener('click',()=>{
+   done.clear();quiz.reset();select.selectedIndex=0;
+   el('respuesta').textContent='';el('solucion').open=false;
+   preview();progress();
+ });
+ const nl=String.fromCharCode(10);
+ const file='Registros ficticios del 1/1/2027 (UTC)'+nl+el('registros').textContent.trim()+nl;
+ el('datos').href='data:text/plain;charset=utf-8,'+encodeURIComponent(file);
+ el('ficha').href='data:text/plain;charset=utf-8,'+encodeURIComponent(['SecTools · journalctl','Resultados con los datos ficticios del ejercicio. En tu equipo selecciona el servicio real autorizado; --no-pager y --utc son opcionales.',...demos.map((d,i)=>(i+1)+'. '+d.title+nl+d.cmd+nl+d.why+nl+d.output),solution,'https://www.freedesktop.org/software/systemd/man/latest/journalctl.html'].join(nl+nl));
+ document.querySelectorAll('#journalctl .journalctl-ejemplo pre > code').forEach((code,i)=>{
+   const button=document.createElement('button'),status=document.createElement('span');
+   button.type='button';button.className='copy-example';button.textContent='Copiar comando';
+   button.setAttribute('aria-label','Copiar comando de journalctl '+(i+1));
+   status.className='copy-status';status.setAttribute('role','status');
+   code.parentElement.after(button,status);
+   button.addEventListener('click',async()=>{
+     try{await navigator.clipboard.writeText(code.textContent.trim());status.textContent='Comando copiado.';}
+     catch{
+       const selection=window.getSelection();
+       if(!selection){status.textContent='Selecciona el comando para copiarlo.';return;}
+       const range=document.createRange();range.selectNodeContents(code);
+       selection.removeAllRanges();selection.addRange(range);
+       status.textContent='Comando seleccionado. Usa la opción Copiar de tu dispositivo.';
+     }
+   });
+ });
+ preview();progress(false);
+ for(const id of ['simulador','pregunta','datos','ficha','separador'])el(id).hidden=false;
+})([{"title":"Últimos tres eventos","cmd":"journalctl -n 3","output":"Jan 01 12:14:00 lab-demo monitor-demo: Advertencia: respaldo pendiente\nJan 01 12:18:00 lab-demo backup-demo: Nuevo intento de respaldo iniciado\nJan 01 12:19:00 lab-demo monitor-demo: Servicio activo","why":"Muestra 12:14, 12:18 y 12:19. Es una primera revisión, no todo el historial."},{"title":"Filtrar por servicio","cmd":"journalctl -u backup-demo.service","output":"Jan 01 12:12:00 lab-demo backup-demo: Inicio del respaldo\nJan 01 12:13:00 lab-demo backup-demo: Error: destino no disponible\nJan 01 12:18:00 lab-demo backup-demo: Nuevo intento de respaldo iniciado","why":"Solo los tres registros del respaldo: el inicio, la falla y el nuevo intento."},{"title":"Acotar por horario","cmd":"journalctl --since \"2027-01-01 12:12:00 UTC\" --until \"2027-01-01 12:14:00 UTC\"","output":"Jan 01 12:12:00 lab-demo backup-demo: Inicio del respaldo\nJan 01 12:13:00 lab-demo backup-demo: Error: destino no disponible\nJan 01 12:14:00 lab-demo monitor-demo: Advertencia: respaldo pendiente","why":"Aparecen el inicio, el error y la advertencia. Sirve para reconstruir una línea temporal."},{"title":"Priorizar errores y advertencias","cmd":"journalctl -p warning","output":"Jan 01 12:13:00 lab-demo backup-demo: Error: destino no disponible\nJan 01 12:14:00 lab-demo monitor-demo: Advertencia: respaldo pendiente","why":"Devuelve los eventos de 12:13 y 12:14. warning incluye advertencias y niveles más graves; deja fuera los mensajes informativos."},{"title":"Ver solo los mensajes","cmd":"journalctl -u backup-demo.service -o cat","output":"Inicio del respaldo\nError: destino no disponible\nNuevo intento de respaldo iniciado","why":"Lee el contenido sin los metadatos. Para documentar evidencia conserva también la hora, el equipo y el origen."}],"No. Hubo un nuevo intento y el servicio estaba activo, pero falta comprobar que el respaldo se completó y verificar su integridad o una restauración de prueba.");
 </script>
 </body></html>
